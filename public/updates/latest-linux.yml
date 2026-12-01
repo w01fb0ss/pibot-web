@@ -1,13 +1,13 @@
-version: 0.1.1
+version: 0.1.2
 files:
-  - url: https://pibot.space/downloads/0.1.1/PiBot-0.1.1-linux-x86_64.AppImage
-    sha512: 3YOtCNbn9nxo0OVcPKsOlgvMHM7FskAI5bTQza60q6sab7RK4VBkwOYjFe0fn8SVeh8/a3oRo2GGkLW4re09Rw==
-    size: 285819235
-    blockMapSize: 299383
-  - url: https://pibot.space/downloads/0.1.1/PiBot-0.1.1-linux-amd64.deb
-    sha512: H3nPk4gXnsct9YZ2ZnFBsUVUQbJI+ZC5Mc9qlmnK7nXrKrYtRksxNqHTJINWcZWnhd3GQWglb50q4fMCYOpJKw==
-    size: 212086012
-path: https://pibot.space/downloads/0.1.1/PiBot-0.1.1-linux-x86_64.AppImage
-sha512: 3YOtCNbn9nxo0OVcPKsOlgvMHM7FskAI5bTQza60q6sab7RK4VBkwOYjFe0fn8SVeh8/a3oRo2GGkLW4re09Rw==
-releaseDate: '2026-11-29T12:06:39.990Z'
-releaseNotes: '{"zh":["本机 Magpie 网关新增图片和视频模型支持：自动按模型类型分离对话、生图与生视频列表，避免图片/视频模型误走对话接口或因不兼容参数触发 400 错误，并绕过系统代理直连本机网关。","放宽技能迁移与导入的大小上限（单文件 1 GB、整包 2 GB、5 万文件），并在「连接 › 技能」支持一键切换「所有 Bot」及直接编辑非内置技能。","修复 Windows 桌面灵动岛点击后无法可靠切回并聚焦主窗口的问题，改善点击灵动岛跳转话题与多实例激活体验。","修复 Windows 浏览器扩展原生桥接无法正常完成握手的问题，改为随包控制台 Node 运行，解决 Edge/Chrome 显示已连接但 Pi Bot 设置仍显示未检测到扩展的问题。","优化「设置 › 模型与密钥」中的视频模型与联网搜索布局，移至默认/辅助模型下方并统一为二级页面多选/选择交互。","新增 Keenable 可选网页搜索服务商，可在设置中填写 API Key 后启用。"],"en":["Local Magpie gateway now supports image and video models: separates chat, image, and video catalogs so media models never route to chat completions or fail with HTTP 400 on incompatible parameters, connecting directly to localhost without routing through a proxy.","Raises skill migration and import limits (1 GB per file, 2 GB per package, 50,000 files) and adds an All Bots toggle plus direct editing for non-builtin skills in Connections › Skills.","Fixes Windows desktop Live Island activation so clicking the island reliably brings the main window to the foreground and jumps to the target conversation.","Fixes Windows browser extension native-messaging handshakes by running the host bridge on the bundled console Node runtime, resolving Edge/Chrome showing connected while Pi Bot Settings reported not detected.","Refines Settings › Models & API keys by moving Video models and Web search beneath Default/Auxiliary models as second-level pages matching the rest of Settings.","Adds Keenable as an optional keyed web search provider in Settings."]}'
+  - url: https://pibot.space/downloads/0.1.2/PiBot-0.1.2-linux-x86_64.AppImage
+    sha512: z6vux9W8nIXqMZX1qzUNWy1Isnt6PlWSTO+pUyen3R/DIwdpaAAsT0obvjQ8K7CeTB0FsrFwHNLTuRV0nx8K0g==
+    size: 285880971
+    blockMapSize: 299679
+  - url: https://pibot.space/downloads/0.1.2/PiBot-0.1.2-linux-amd64.deb
+    sha512: fWsPe4EAZZ3dalrSwaAOxpIT3wG8d2QquJB5bSLSoZYEqh0FsT9/xs3G6OOLK+ZZxxcZsKsKE/PpQWX848eznw==
+    size: 212292380
+path: https://pibot.space/downloads/0.1.2/PiBot-0.1.2-linux-x86_64.AppImage
+sha512: z6vux9W8nIXqMZX1qzUNWy1Isnt6PlWSTO+pUyen3R/DIwdpaAAsT0obvjQ8K7CeTB0FsrFwHNLTuRV0nx8K0g==
+releaseDate: '2026-12-01T13:46:50.841Z'
+releaseNotes: '{"zh":["桌面灵动岛支持按住拖拽到屏幕任意位置（多屏与高分屏自适应并自动记住位置），在「设置 › 通用 › 灵动岛」新增透明度滑块（30%–100%）与「恢复默认位置」按钮。","放开桌面端与 Android 端 6 人建群上限，支持 8 人及以上多 Bot 群聊，并修复成员数量与二级成员页展示。","修复第三方 MCP 工具（如邮箱 MCP）因参数 Schema 含本地 $ref / $defs、date-time/email 等 format 或 Draft 2020-12 关键字而被「无法安全校验此工具的参数格式」拦截的问题。","改进群协作工作流：提升群计划恢复、任务状态流转、受管工作目录与执行回执稳定性；大派审批通过的临时派单目录仅作用于当前话题，不再覆盖默认工作目录。","修复 ACP 模式下会话根目录外路径规范化被误拦的问题，命令行 pibot acp 连接与建 Bot / 建群审批流程完整可用。","优化首次欢迎向导的模型选择界面，默认折叠详情表单，点击对应卡片后再展开。"],"en":["Desktop Live Island can now be dragged anywhere on screen (multi-monitor and HiDPI aware, with persisted position), and Settings › General › Live island adds an Opacity slider (30%–100%) plus a Reset to top center button.","Removes the 6-member group cap on both Desktop and Android so groups support 8+ Bots, and fixes group member counts and the Android Members screen.","Fixes third-party MCP servers (such as email MCPs) being rejected by the schema validator when tools use local $ref/$defs, date-time/email formats, safe patterns, or Draft-07/2020-12 keywords.","Improves group workflows with more reliable plan recovery, task status transitions, managed folders, and receipts; approved temporary dispatch folders now stay scoped to the dispatched topic instead of overwriting defaults.","Fixes ACP policy path canonicalization outside session roots so CLI `pibot acp` sessions and Bot/group creation approvals work reliably.","Refines the Welcome model setup step so route details stay collapsed until you pick a card."]}'
