@@ -15,7 +15,7 @@ const languages = { zh: 'zh-CN', en: 'en' };
 const downloads = [
   ['mac-arm64', 'mac-x64', 'windows', 'linux'],
   ['android'],
-  ['runner-windows', 'runner-mac', 'runner-linux'],
+  ['runner-windows', 'runner-mac-arm64', 'runner-mac', 'runner-linux'],
 ];
 const guideGroups = [
   { id: 'setup', tone: 'violet', slugs: ['getting-started', 'models-and-keys', 'bots-and-roles', 'chatting'] },

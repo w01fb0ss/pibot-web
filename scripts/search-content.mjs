@@ -25,7 +25,7 @@ const zh = {
   platformNames: {
     'mac-arm64': 'macOS · Apple 芯片', 'mac-x64': 'macOS · Intel 芯片',
     windows: 'Windows', linux: 'Linux', android: 'Android',
-    'runner-windows': 'Windows', 'runner-mac': 'macOS', 'runner-linux': 'Linux',
+    'runner-windows': 'Windows', 'runner-mac-arm64': 'macOS · Apple 芯片', 'runner-mac': 'macOS · Intel 芯片', 'runner-linux': 'Linux',
   },
   downloadPage: {
     title: version => `Pi Bot v${version} 桌面版官方下载｜macOS、Windows、Linux`,
@@ -88,7 +88,7 @@ const en = {
   platformNames: {
     'mac-arm64': 'macOS · Apple silicon', 'mac-x64': 'macOS · Intel',
     windows: 'Windows', linux: 'Linux', android: 'Android',
-    'runner-windows': 'Windows', 'runner-mac': 'macOS', 'runner-linux': 'Linux',
+    'runner-windows': 'Windows', 'runner-mac-arm64': 'macOS · Apple silicon', 'runner-mac': 'macOS · Intel', 'runner-linux': 'Linux',
   },
   downloadPage: {
     title: version => `Download Pi Bot v${version} | macOS, Windows & Linux`,

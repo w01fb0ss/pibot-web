@@ -37,7 +37,7 @@ After an app update: `npm run sync:product` → `npm run capture:shots` → chec
 
 ### Downloads and test status (`public/releases.json`)
 
-Each key in `platforms` is one download option: `mac-x64`, `mac-arm64`, `windows`, `linux` (desktop), `android` (phone), `runner-windows`, `runner-mac`, `runner-linux` (runner). Each entry:
+Each key in `platforms` is one download option: `mac-x64`, `mac-arm64`, `windows`, `linux` (desktop), `android` (phone), `runner-windows`, `runner-mac-arm64`, `runner-mac`, `runner-linux` (runner). Each entry:
 
 ```json
 { "url": null, "label": "macOS · Intel 芯片", "detail": "首发时提供", "status": "testing", "version": "0.0.4" }
@@ -87,7 +87,7 @@ App 更新后的顺序：`npm run sync:product` → `npm run capture:shots` → 
 
 ### 下载与测试状态（`public/releases.json`）
 
-`platforms` 的每个键是一个下载选项：`mac-x64`、`mac-arm64`、`windows`、`linux`（桌面），`android`（手机），`runner-windows`、`runner-mac`、`runner-linux`（执行端）。每项：
+`platforms` 的每个键是一个下载选项：`mac-x64`、`mac-arm64`、`windows`、`linux`（桌面），`android`（手机），`runner-windows`、`runner-mac-arm64`、`runner-mac`、`runner-linux`（执行端）。每项：
 
 ```json
 { "url": null, "label": "macOS · Intel 芯片", "detail": "首发时提供", "status": "testing", "version": "0.0.4" }
