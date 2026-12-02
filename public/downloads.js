@@ -1,10 +1,9 @@
 // Download cards (桌面 / 手机 / 执行端): one button per device opens a small platform menu.
 // releases.json supplies download links; an unavailable config never enables a download.
-import {display, t} from './display.js';
+import {t} from './display.js';
 import {recordDownloadClick} from './download-click.js';
 
 const releaseDialog = document.querySelector('#release-dialog');
-const macFirstOpen = document.querySelector('.mac-first-open');
 const picks = [...document.querySelectorAll('.download-pick')];
 let releaseConfig;
 const downloadBase = new URL('/', location.origin);
@@ -24,10 +23,6 @@ function downloadURL(value) {
 
 export function renderRelease() {
   if (!releaseConfig) return;
-  macFirstOpen.hidden = releaseConfig.version !== macFirstOpen.dataset.releaseVersion ||
-    !['mac-x64', 'mac-arm64'].some(key => downloadURL(releaseConfig.platforms?.[key]?.url));
-  const appleSupportLocale = display.language === 'en' ? 'en-us' : 'zh-cn';
-  macFirstOpen.querySelector('a').href = `https://support.apple.com/${appleSupportLocale}/102445`;
   document.querySelectorAll('.download-option').forEach(option => {
     const platform = releaseConfig.platforms?.[option.dataset.platform];
     if (downloadURL(platform?.url)) option.querySelector('[data-platform-detail]').textContent = t(platform.detail || '下载应用');

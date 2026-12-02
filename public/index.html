@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#fcfcfc">
-  <meta name="description" content="Pi Bot 是一款在自己电脑上运行的多 Agent 协作桌面应用。安装桌面版并配置模型，即可让 Bot 在群聊中分工、交接任务。Android 手机和执行端按需配对。">
-  <meta property="og:title" content="Pi Bot（pibot.space）｜在自己电脑上运行的多 Agent 协作桌面应用">
-  <meta property="og:description" content="Pi Bot 是一款在自己电脑上运行的多 Agent 协作桌面应用。安装桌面版并配置模型，即可让 Bot 在群聊中分工、交接任务。Android 手机和执行端按需配对。">
+  <meta name="description" content="Pi Bot 是开源本地 AI 助手。多个 Bot 可以在你的电脑上分工、交接任务和处理文件。支持 Windows、macOS、Linux，可配对 Android 手机远程审批。">
+  <meta property="og:title" content="Pi Bot 官网｜开源本地 AI 助手与多 Bot 协作">
+  <meta property="og:description" content="Pi Bot 是开源本地 AI 助手。多个 Bot 可以在你的电脑上分工、交接任务和处理文件。支持 Windows、macOS、Linux，可配对 Android 手机远程审批。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pi Bot">
   <meta property="og:url" content="https://pibot.space/">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pi Bot 群聊界面（示例数据）">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Pi Bot（pibot.space）｜在自己电脑上运行的多 Agent 协作桌面应用</title>
+  <title>Pi Bot 官网｜开源本地 AI 助手与多 Bot 协作</title>
   <link rel="canonical" href="https://pibot.space/">
   <link rel="alternate" hreflang="zh-CN" href="https://pibot.space/">
   <link rel="alternate" hreflang="en" href="https://pibot.space/en/">
@@ -99,6 +99,7 @@
         <article class="cap-card cap-wide cap-memory tone-amber"><div class="cap-shot"><div class="cap-frame crop-memory"><picture data-shot="memory"><source type="image/webp" srcset="assets/shots/memory-zh-light.webp"><img src="assets/shots/memory-zh-light.jpg" width="1920" height="1200" alt="Pi 的记忆：直接记住或先问我，以及按类别列出的三条记忆（示例数据）" loading="lazy" decoding="async"></picture></div></div><div class="cap-body"><h3><span class="tile tile-small" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>记忆</h3><p>Bot 会记住要紧的事：关于你的、这个 Bot 的、这个群或这个项目的，各记各的。记了什么都看得见，可以改，也可以删。</p></div></article>
       </div>
       <nav class="feature-guide-links" aria-label="Bot 功能使用指南">
+        <a href="/guides/connections/">连接应用与 MCP 工具</a>
         <a href="/guides/routines/">设置定时任务与文件夹触发</a>
       </nav>
     </section>
@@ -123,7 +124,7 @@
           <ol class="steps">
             <li><span class="step-count">1</span><div><h3>选你的模型</h3><p>OpenAI、Anthropic、Gemini、DeepSeek 等云端服务用你自己的密钥，或用 Ollama 等本地模型。</p><a class="inline-guide-link" href="/guides/models-and-keys/">配置 Ollama 本地模型</a></div></li>
             <li><span class="step-count">2</span><div><h3>按你的角色组队</h3><p>从内置角色和群开始，再调整分工和模型。</p></div></li>
-            <li><span class="step-count">3</span><div><h3>从一句话开始</h3><p>聊想法、派任务、设例行，权限按需给。</p></div></li>
+            <li><span class="step-count">3</span><div><h3>从一句话开始</h3><p>聊想法、派任务、设例行，权限按需给。</p><a class="inline-guide-link" href="/guides/getting-started/">安装 Pi Bot 并运行第一个任务</a></div></li>
           </ol>
         </div>
         <div class="download-side">
@@ -138,12 +139,7 @@
                   <button type="button" role="menuitem" tabindex="-1" class="download-option" data-platform="linux" data-os="linux"><svg class="option-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3ZM8 20h8M12 16v4M7 8l3 2-3 2M12 12h4"/></svg><span class="option-text"><b>Linux</b><small><span>AppImage</span> · <span data-platform-detail>首发时提供</span></small></span><span class="sr-only option-yours" hidden>（你的系统）</span></button>
                 </div></div>
               <p class="system-req">需要 macOS 13 Ventura 或更高版本 · Windows 10 / 11 · 64 位 Linux</p>
-              <details class="mac-first-open" data-release-version="0.0.2" hidden>
-                <summary>macOS 首次打开说明</summary>
-                <p>Pi Bot v0.0.2 的 Intel 和 Apple 芯片版均未经过 Apple 公证。首次打开时，macOS 可能提示 Apple 无法验证「Pi Bot」是否包含恶意软件。</p>
-                <p>如果你确认安装包来自 Pi Bot 官网，并决定继续，可以在尝试打开后前往「系统设置 → 隐私与安全性」，找到 Pi Bot 的提示并点「仍要打开」。</p>
-                <a href="https://support.apple.com/zh-cn/102445">Apple 官方说明</a>
-              </details>
+              <p class="mac-first-open"><a href="/download/#installation">macOS 首次打开说明</a></p>
             </li>
             <li class="download-card tone-teal"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><div class="download-text"><h3 id="dl-phone">手机</h3><p>发起任务、批准、看结果</p></div>
               <div class="download-pick"><button type="button" class="download-button" aria-haspopup="true" aria-expanded="false" aria-controls="dl-menu-phone" aria-label="下载手机版">下载<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>

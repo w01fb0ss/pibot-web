@@ -167,11 +167,21 @@ async function assertSitemap(output, routes, roleRoutes) {
   if (uniqueRoutes.length !== routes.length) throw new Error('Sitemap routes contain duplicates');
   const missing = [];
   for (const route of uniqueRoutes) {
-    try {
-      if (!(await stat(path.join(output, route.slice(1), 'index.html'))).isFile()) missing.push(route);
-    } catch {
+    const file = path.join(output, route.slice(1), 'index.html');
+    if (!(await stat(file, { throwIfNoEntry: false }))?.isFile()) {
       missing.push(route);
+      continue;
     }
+    const head = findNode(parse(await readFile(file, 'utf8')), node => node.tagName === 'head');
+    const canonical = findNodes(head, node => node.tagName === 'link' &&
+      getAttribute(node, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
+    if (canonical.length !== 1 || getAttribute(canonical[0], 'href') !== origin + route) {
+      throw new Error(`Sitemap canonical mismatch: ${route}`);
+    }
+    const blocked = findNode(head, node => node.tagName === 'meta' &&
+      ['robots', 'baiduspider'].includes(getAttribute(node, 'name').toLowerCase()) &&
+      getAttribute(node, 'content').toLowerCase().split(/[\s,]+/).some(value => value === 'noindex' || value === 'none'));
+    if (blocked) throw new Error(`Sitemap route is not indexable: ${route}`);
   }
   if (missing.length) throw new Error(`Sitemap routes missing from dist: ${missing.join(', ')}`);
   const htmlFiles = (await walkFiles(output)).filter(file => file.endsWith('.html'));
@@ -324,7 +334,7 @@ function downloadSections(config, lang) {
     });
     return rows.length ? `<section class="reading-section"><h2>${copy.groups[index]}</h2><ul class="installer-list">${rows.join('\n')}</ul></section>` : '';
   }).filter(Boolean);
-  if (!groups.length) return `<p class="reading-section">${copy.unavailable}</p>`;
+  if (!groups.length) return `<p id="installation" class="reading-section">${copy.unavailable}</p>`;
   const releasesLabel = lang === 'en' ? 'Update path and what changed in each version' : '更新路径与每个版本的更新内容';
   const current = config.version ? `<p><strong>${copy.available} · v${escape(config.version)}</strong> · <a href="/releases/#v${escape(config.version)}">${releasesLabel}</a></p>` : '';
   const mac = (availablePlatforms['mac-x64']?.url || availablePlatforms['mac-arm64']?.url)
@@ -332,7 +342,7 @@ function downloadSections(config, lang) {
   return `<div class="reading-section">${current}<p>${escape(page.versions)}</p></div>
   <section id="download-statistics" class="download-statistics" data-download-stats="detailed" data-no-translate aria-label="${lang === 'en' ? 'Website download click statistics' : '官网下载点击统计'}" aria-busy="true">${downloadStatsMarkup(lang, true)}</section>
   ${groups.join('\n')}
-  <section class="reading-section"><h2>${page.installation}</h2>${mac}<p>${escape(page.other)}</p></section>`;
+  <section id="installation" class="reading-section"><h2>${page.installation}</h2>${mac}<p>${escape(page.other)}</p></section>`;
 }
 
 export async function buildSearchPages(output, config) {
@@ -402,7 +412,7 @@ export async function buildSearchPages(output, config) {
   }
 
   const roleRoutes = await standardizeRolePages(output);
-  const allRoutes = [...new Set([...routes, ...roleRoutes])];
+  const allRoutes = [...routes, ...roleRoutes];
   const stats = await assertSitemap(output, allRoutes, roleRoutes);
   const entries = allRoutes.map(route => `  <url><loc>${origin}${route}</loc></url>`).join('\n');
   await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);

@@ -1,17 +1,17 @@
 // These summaries describe the existing manual; they also appear above each chapter's steps.
 export const guideDescriptions = {
   zh: {
-    'getting-started': '了解如何在 macOS、Windows 和 Linux 安装 Pi Bot，完成首次模型配置，并在指定文件夹中运行第一个 Bot 任务。附安装、欢迎流程与首次使用截图。',
+    'getting-started': '在 Windows、macOS 或 Linux 安装 Pi Bot，完成首次模型配置，并在选定文件夹运行第一个 Bot 任务。附安装和首次使用截图。',
     'bots-and-roles': '学习创建 Pi Bot、设置名字与角色、选择模型，并管理技能、权限和记忆。按界面入口逐步配置，让不同 Bot 分工处理任务。',
     chatting: '学习在 Pi Bot 中发消息、管理话题与附件、切换执行或只规划模式，并查看后台命令、Bot 浏览器和工作收据。附对应界面与操作步骤。',
     'review-code-changes': '学习在 Pi Bot 中选择工作文件夹、检查文件差异、请求另一位 Bot 审查代码，并核对独立工作区与合入审批。附操作步骤和界面截图。',
     'approvals-and-permissions': '了解 Pi Bot 的工具权限、审批卡、YOLO 模式和操作记录。学习允许或拒绝操作、检查授权范围，并了解仍需人工确认的安全边界。',
-    'group-context': '学习创建多 Bot 群聊、选择成员与统筹、确认执行计划，并跟进任务分派和上下文交接。了解成员能看到哪些群消息、输入与交付物。',
+    'group-context': '在 Pi Bot 创建多 Bot 群聊，指定统筹、确认执行计划并分派任务。通过研究员交接给写作 Bot 的实例，了解多个 Bot 怎么协作。',
     routines: '学习在 Pi Bot 中创建定时任务、文件夹触发和连接事件任务，配置产出目录、试运行与待办，并查看运行记录和任务结果。',
-    connections: '学习从 Pi Bot 连接页添加应用、MCP 工具、技能和知识库，管理访问令牌，并按连接状态排查配置问题。附各入口的操作说明与截图。',
-    'models-and-keys': '学习为 Pi Bot 配置 Ollama 本地模型、OpenRouter 和自带 API Key，选择主模型与辅助模型，并排查模型连接和认证问题。',
+    connections: '从 Pi Bot 的连接页配置 MCP、导入插件、添加技能和知识库。查看怎么管理访问令牌、选择哪些 Bot 可以使用连接。',
+    'models-and-keys': '在 Pi Bot 配置 Ollama 本地模型，或填写 DeepSeek 等厂商的 API Key。查看如何选择模型，以及排查 Ollama 检测失败或密钥验证失败。',
     runners: '学习在另一台电脑或服务器上安装并配对 Pi Bot 执行端，选择工作目录、运行命令，并核对连接状态、任务输出和权限范围。',
-    'phone-and-runner': '学习安装并配对 Pi Bot Android 手机 App，查看对话与任务、处理远程审批、配置离线回复，以及撤销设备或解除配对。',
+    'phone-and-runner': '下载安装 Pi Bot 安卓版 APK，用手机扫码配对电脑。查看任务进度、处理远程审批，并配置电脑离线时的手机直接回复。',
     'updates-and-data': '了解如何检查 Pi Bot 更新、查找本地数据目录、导出日志和反馈问题。按步骤核对版本、数据存储位置与反馈前的隐私检查。',
     'privacy-and-security': '了解 Pi Bot 聊天、文件、记忆和密钥分别存放在哪里，以及在线模型、手机、中继与外部连接会接收什么数据。按功能核对隐私和安全边界。',
     faq: '查找 Pi Bot 安装、模型与 API Key、Ollama、工具审批、定时任务和 Android 配对的常见问题，按故障现象找到检查步骤与对应教程。',
