@@ -407,7 +407,15 @@ export default {
       if (key && env.COUNTER) ctx.waitUntil(counter(env).add(new Date().toISOString().slice(0, 10), key).catch(() => {}));
       return response;
     }
-    if (!url.pathname.startsWith(PREFIX)) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith(PREFIX)) {
+      const response = await env.ASSETS.fetch(request);
+      if (response.status !== 404) return response;
+      // _headers gives /assets/* a one-day cache, and it applies to misses too: a browser that saw
+      // a file before it was published kept the 404 for a day. Never let a miss be cached.
+      const headers = new Headers(response.headers);
+      headers.set('cache-control', 'no-store');
+      return new Response(response.body, { status: 404, headers });
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD')
       return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
     const key = url.pathname.slice(PREFIX.length);
