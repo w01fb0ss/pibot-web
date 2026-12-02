@@ -91,6 +91,15 @@ button:active:not(:disabled),.button:active{transform:translateY(1px)}
 .platform-note{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:12.5px}
 .platform-note span{padding:3px 11px;border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--site-shadow-card)}
 .platform-note i{height:12px;width:1px;margin-inline:4px;background:var(--b3)}
+.sponsors{margin:30px auto 0;max-width:960px}
+.sponsors-title{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--text2);font-size:12px;letter-spacing:.08em}
+.sponsors-title::before,.sponsors-title::after{content:"";width:40px;height:1px;background:var(--b3)}
+.sponsor-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.sponsor-card{display:flex;align-items:center;gap:12px;padding:9px 18px;border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--site-shadow-card);color:var(--text);font-size:13px;font-weight:500;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.sponsor-card:hover{transform:translateY(-1px);box-shadow:var(--site-shadow-lg)}
+.sponsor-logo{display:block;height:20px;width:auto}
+.sponsor-logo-dark,[data-theme="dark"] .sponsor-logo-light{display:none}
+[data-theme="dark"] .sponsor-logo-dark{display:block}
 .hero-shot{margin:52px auto 0;max-width:1080px}
 .hero-shot img{width:100%;height:auto;border-radius:24px;box-shadow:var(--site-shadow-lg);background:var(--card)}
 figcaption{margin-top:14px;font-size:12.5px;color:var(--text2);text-align:center}
@@ -355,6 +364,9 @@ dialog .dialog-footnote{font-size:12px;margin-top:20px}
   .hero-actions{margin-top:24px}
   .platform-note{font-size:11.5px;gap:6px}
   .platform-note i{display:none}
+  .sponsors{margin-top:24px}
+  .sponsor-card{gap:10px;padding:8px 14px;font-size:12px}
+  .sponsor-logo{height:17px}
   .hero-shot{margin-top:32px}
   .hero-shot img{border-radius:14px}
   .desktop-br{display:none}

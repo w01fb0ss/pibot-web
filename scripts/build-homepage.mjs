@@ -3,6 +3,7 @@ import { parse, parseFragment, serialize, serializeOuter } from 'parse5';
 import { english } from '../public/translations.js';
 import { origin, sitePath, siteLink, languageTags, alternateLinks } from './site-locales.mjs';
 import { appEntity } from './app-entity.mjs';
+import { hasSponsors, sponsorItems } from './sponsors.mjs';
 
 const textAttributes = new Set(['aria-label', 'title', 'alt']);
 const assetAttributes = new Set(['src', 'poster', 'href']);
@@ -69,9 +70,26 @@ function localize(node, lang, skipText = false) {
   for (const child of node.childNodes ?? []) localize(child, lang, keepsSource);
 }
 
+function fillSponsors(node, lang, parent) {
+  if (node.attrs?.some(attribute => attribute.name === 'data-sponsors')) {
+    // No sponsors: drop the whole section instead of leaving an empty heading.
+    if (!hasSponsors) {
+      const section = parent;
+      section.parentNode.childNodes = section.parentNode.childNodes.filter(child => child !== section);
+      return;
+    }
+    node.attrs = node.attrs.filter(attribute => attribute.name !== 'data-sponsors');
+    node.childNodes = parseFragment(sponsorItems(lang)).childNodes;
+    for (const child of node.childNodes) child.parentNode = node;
+    return;
+  }
+  for (const child of [...(node.childNodes ?? [])]) fillSponsors(child, lang, node);
+}
+
 export async function localizedHomepage(file, lang) {
   const document = parse(await readFile(file, 'utf8'));
   localize(document, lang);
+  fillSponsors(document, lang);
   return serialize(document);
 }
 

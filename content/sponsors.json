@@ -1,0 +1,10 @@
+{
+  "sponsors": [
+    {
+      "name": "ModelGo",
+      "url": "https://modelgo.ai/?utm_source=pibot&utm_medium=sponsorship&utm_content=website&campaign_id=pibot&ad_group_id=website",
+      "logo": { "light": "/assets/sponsors/modelgo-light.svg", "dark": "/assets/sponsors/modelgo-dark.svg", "width": 178, "height": 38 },
+      "tagline": { "zh": "一个 API key，调用全球大模型", "en": "One API key, every model." }
+    }
+  ]
+}

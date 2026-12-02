@@ -11,6 +11,7 @@ export const english = {
 "Android 手机配对与远程审批":"Pair an Android phone and handle remote approvals",
 "在另一台电脑上配置执行端":"Set up a Runner on another computer",
 "Bot 功能使用指南":"Bot workflow guides",
+"赞助商":"Sponsors",
 "查看多 Bot 如何分工与交接":"See how Bots divide work and hand off tasks",
 "连接应用与 MCP 工具":"Connect apps and MCP tools",
 "安装 Pi Bot 并运行第一个任务":"Install Pi Bot and run your first task",
