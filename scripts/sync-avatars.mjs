@@ -1,11 +1,16 @@
-import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Read the app's actual component geometry and tokens; do not approximate the mascot.
 const sourceRoot = process.argv[2];
 if (!sourceRoot) throw new Error('Usage: node scripts/sync-avatars.mjs /absolute/path/to/PiBot');
-const component = await readFile(path.join(sourceRoot, 'packages/ui/src/components/Avatar.tsx'), 'utf8');
+// Shape geometry moved from Avatar.tsx to avatar-paths.ts; read whichever the checkout has.
+const avatarPaths = path.join(sourceRoot, 'packages/ui/src/components/avatar-paths.ts');
+const component = await readFile(
+  (await stat(avatarPaths).catch(() => undefined)) ? avatarPaths : path.join(sourceRoot, 'packages/ui/src/components/Avatar.tsx'),
+  'utf8',
+);
 const tokens = await readFile(path.join(sourceRoot, 'packages/ui/src/theme/tokens.css'), 'utf8');
 const output = fileURLToPath(new URL('../public/assets/avatars/', import.meta.url));
 await mkdir(output, { recursive: true });
@@ -15,13 +20,19 @@ const choices = [
   ['writer', 'flower', 'pink', 'marks'],
   ['steward', 'bean', 'teal', 'marks'],
 ];
-const builtin = path.join(sourceRoot, 'packages/teams/builtin');
+// Bundled roles plus the cloud role catalog (a pibot-roles checkout next to PiBot, or the path in
+// the third argument): role pages list catalog roles that the app does not bundle.
+const roleDirs = [
+  path.join(sourceRoot, 'packages/teams/builtin/roles'),
+  process.argv[3] ?? path.join(sourceRoot, '..', 'pibot-roles', 'roles'),
+];
 const roles = new Map();
-for (const file of await readdir(path.join(builtin, 'roles'))) {
+for (const dir of roleDirs) for (const file of await readdir(dir).catch(() => [])) {
   if (!file.endsWith('.json') && !file.endsWith('.pibot')) continue;
-  const source = JSON.parse(await readFile(path.join(builtin, 'roles', file, ...(file.endsWith('.pibot') ? ['team.json'] : [])), 'utf8'));
+  const source = JSON.parse(await readFile(path.join(dir, file, ...(file.endsWith('.pibot') ? ['team.json'] : [])), 'utf8'));
   const bot = source.bots?.[0];
   const role = bot ? { id: bot.ref, name: bot.name, roleName: bot.role.name, avatar: { shape: bot.avatarShape, color: bot.avatarColor, eyes: bot.avatarEyes } } : source;
+  if (roles.has(role.id)) continue;
   roles.set(role.id, role);
   choices.push([`role-${role.id}`, role.avatar.shape, role.avatar.color, role.avatar.eyes]);
 }
