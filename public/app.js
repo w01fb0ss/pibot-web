@@ -1,6 +1,7 @@
 import {display} from './display.js';
 import {renderRelease} from './downloads.js';
 import './site.js';
+import {shuffleCast} from './random-cast.js';
 
 // ---- Real app screenshots: one file per language and theme ----
 function syncShots() {
@@ -14,6 +15,8 @@ function syncShots() {
   });
 }
 syncShots();
+shuffleCast();
+let castDark = document.documentElement.dataset.theme === 'dark';
 
 // ---- Data flow: one diagram per scenario, switched by the tabs ----
 const flowTabs = [...document.querySelectorAll('.flow-tabs [data-flow]')];
@@ -49,4 +52,10 @@ const revealObserver = new IntersectionObserver(entries => {
 revealObserver.observe(flowPanel);
 
 // ---- Downloads: releases.json decides (downloads.js); re-render text that scripts own ----
-document.addEventListener('pi-display-change',()=>{ syncShots(); renderRelease(); });
+document.addEventListener('pi-display-change',()=>{
+  syncShots();
+  renderRelease();
+  // Redraw only when the theme flips, so a colour hidden in that theme never stays on screen.
+  const dark = document.documentElement.dataset.theme === 'dark';
+  if (dark !== castDark) { castDark = dark; shuffleCast(); }
+});
