@@ -9,6 +9,7 @@ Bot 用的「大脑」是你选的模型：在线厂商（用 API Key 或 ChatGP
 - [用 ChatGPT 计划登录](#用-chatgpt-计划登录)
 - [Claude 订阅](#claude-订阅)
 - [本地模型和自定义网关](#本地模型和自定义网关)
+- [视频生成模型](#视频生成模型)
 - [联网搜索](#联网搜索)
 - [每个 Bot 用不同的模型](#每个-bot-用不同的模型)
 - [模型连不上时的排查顺序](#模型连不上时的排查顺序)
@@ -39,7 +40,12 @@ Key 由这台电脑的系统密钥库加密保存（macOS 钥匙串、Windows �
 
 ![欢迎流程选择「ChatGPT 计划」后的页面](../images/zh/welcome-model-chatgpt.png)
 
-如果你有 ChatGPT Go、Plus、Pro 或 Business 计划，可以不用 API Key，直接用计划的额度运行 OpenAI 模型（包括 GPT-6.2 Astra、GPT-6.2 Sol）。计划和 OpenAI API Key 是两个独立的厂商，可以同时用：每个 Bot 各自选 OpenAI 的模型或 ChatGPT 计划的模型，模型选择器里分成「OpenAI」和「ChatGPT 计划」两组。
+设定 Bot 的模型时，可以分别选择 **OpenAI**（API Key）、**ChatGPT 计划**或 **ChatGPT（Codex 登录）**。两种登录都在「订阅」下，使用你的 ChatGPT 计划额度。
+
+- **ChatGPT 计划**：使用 OpenAI 为其他应用提供的官方登录方式。下文以这个选项为例。
+- **ChatGPT（Codex 登录）**：以 Codex 命令行工具的身份登录，使用 ChatGPT 的 Codex 服务。它有自己的登录状态，可以单独断开。
+
+两组选项列出相同的 ChatGPT 模型，例如 GPT-6.2 Astra 和 GPT-6.2 Sol。列表会随版本更新。你的账号和计划能实际使用哪些模型，由 OpenAI 决定。
 
 1. 设置 › 模型与密钥，在厂商分组里点「订阅」，选「ChatGPT 计划」。
 2. 点「通过 ChatGPT 继续」。
@@ -51,7 +57,7 @@ Key 由这台电脑的系统密钥库加密保存（macOS 钥匙串、Windows �
 
 - 计划额度用完时会提示「已达用量上限」，可以在 ChatGPT 里管理用量，或在 Bot 设置里改选 OpenAI（API Key）的模型继续。
 - 登录过期会提示重新登录。
-- 「订阅」里还有一个 **ChatGPT（Codex 登录）**：同样用你的 ChatGPT 计划额度，但以 Codex 命令行工具的身份登录，网页上能用 ChatGPT 的账号都能用。先试「ChatGPT 计划」；用的时候提示账号不符合条件，再改用它。它不是 OpenAI 给第三方应用的方式，OpenAI 以后可能限制；登录令牌同样只加密保存在这台电脑上，可以随时断开。
+- 如果官方登录提示账号不符合条件，可以试试「ChatGPT（Codex 登录）」。能在网页上使用 ChatGPT 的账号，仍须符合 OpenAI 对该登录方式的要求。
 - 订阅登录只留在电脑上，不会同步到手机离线模式（见 [11 · 手机 App](11-phone-app.md)）。
 
 ## Claude 订阅
@@ -74,13 +80,23 @@ Anthropic 不允许 Claude 订阅登录第三方应用，所以 Claude 在这里
 
 如果你的网络需要代理，在 设置 › 通用 › 网络代理 里填写（欢迎流程里也能设置）；所有模型厂商都走这个代理，只有本机地址（localhost、127.0.0.1）上的模型服务直接连接。Pi Bot 只用这里填的代理，不会自动使用系统代理；如果这台电脑正在用代理，地址会预先填好，打开「使用代理」后才生效。
 
+## 视频生成模型
+
+保存 Google、OpenRouter 或 OpenAI 的 API Key 后，Pi Bot 会读取厂商的视频目录并启用找到的模型。在「设置 › 模型与密钥 › 视频模型」中可以查看模型和已知价格。对于你关闭的模型或厂商尚未确认的推荐模型，可点「启用视频模型」。
+
+暂时无法核实目录时，Pi Bot 会保留已保存的模型选择，并在模型列表和视频生成确认卡片中标明价格来自缓存。
+
+添加**自定义**供应商后，选择它的**视频 API**。可选 OpenAI 兼容视频接口、Gemini Veo、可灵、火山方舟或 Agnes。填写供应商 API Key。如果用可灵的 Access Key 和 Secret Key，请在同一字段中按 `Access Key:Secret Key` 格式填写。Pi Bot 将凭据保存在系统密钥库中。在**视频模型**中选择**获取模型**返回的条目，或手动输入准确的模型 ID。如已知价格，可以填写每秒或每段视频的美元价格，供审批卡片估算费用。
+
+Bot 通过视频工具调用这些模型，与聊天模型分开选择。可以在聊天 Bot 的资料页设置默认视频模型。在电脑上，审批卡片也可以切换到支持本次请求的其他已配置模型。
+
 ## 联网搜索
 
 同一页的「联网搜索」选择 Bot 搜网页时用的服务。选中的服务会收到查询词，选它就是同意：
 
 - **免 Key（自动）**：先试 DuckDuckGo，不通时换 Bing。第一次搜索时还会在聊天里请你确认。
 - **DuckDuckGo**、**Bing**：不用注册，可能被限流。
-- **Brave Search API**、**Tavily**：填 API Key。
+- **Brave Search API**、**Tavily**、**Keenable**：填 API Key。都是可选项，不选就不会有任何变化。
 - **自建 SearXNG**：填你的服务地址，只放行这一个地址。
 
 ## 每个 Bot 用不同的模型

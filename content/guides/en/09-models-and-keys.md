@@ -9,6 +9,7 @@ On this page:
 - [Sign in with a ChatGPT plan](#sign-in-with-a-chatgpt-plan)
 - [Claude plans](#claude-plans)
 - [Local models and custom gateways](#local-models-and-custom-gateways)
+- [Video generation models](#video-generation-models)
 - [Web search](#web-search)
 - [A different model per Bot](#a-different-model-per-bot)
 - [Troubleshoot a model connection](#troubleshoot-a-model-connection)
@@ -39,7 +40,12 @@ Cloud providers (Amazon Bedrock, Azure, Google Vertex AI, Cloudflare) use cloud 
 
 ![The ChatGPT plan selected in the welcome flow](../images/en/welcome-model-chatgpt.png)
 
-With a ChatGPT Go, Plus, Pro or Business plan you can run OpenAI models (including GPT-6.2 Astra and GPT-6.2 Sol) on your plan's allowance instead of an API key. The plan and an OpenAI API key are two separate providers you can use at the same time: each Bot picks an OpenAI model or a ChatGPT plan model, and model pickers list them in two groups, **OpenAI** and **ChatGPT plan**.
+When choosing a model for a Bot, you can select **OpenAI** (API key), **ChatGPT plan**, or **ChatGPT (Codex sign-in)**. Both sign-in options are under **Subscriptions** and use your ChatGPT plan allowance.
+
+- **ChatGPT plan** uses OpenAI’s official sign-in for other apps. The steps below use this option.
+- **ChatGPT (Codex sign-in)** signs in as the Codex command-line tool and uses ChatGPT’s Codex service. It has its own sign-in and can be disconnected separately.
+
+Both options list the same ChatGPT models, such as GPT-6.2 Astra and GPT-6.2 Sol. The list changes with app releases. OpenAI decides which models your account and plan can actually use.
 
 1. Settings › Models & API keys, click the **Subscriptions** group and choose **ChatGPT plan**.
 2. Click **Continue with ChatGPT**.
@@ -51,7 +57,7 @@ Notes:
 
 - When the plan's usage runs out you see **Usage limit reached**. Manage usage in ChatGPT, or give the Bot an OpenAI (API key) model in its settings.
 - When the sign-in expires you're asked to sign in again.
-- **Subscriptions** also has **ChatGPT (Codex sign-in)**: it also runs on your ChatGPT plan, but signs in as the Codex command-line tool, and works with any account that can use ChatGPT on the web. Try **ChatGPT plan** first; use this one if it says your account isn't eligible. It isn't OpenAI's route for third-party apps, and OpenAI may restrict it later. Its sign-in tokens are likewise stored encrypted on this computer only, and you can disconnect at any time.
+- If the official sign-in says your account is ineligible, you can try **ChatGPT (Codex sign-in)**. Accounts that work on the ChatGPT website still need to meet OpenAI’s requirements for that sign-in.
 - Subscription sign-ins stay on the computer and are not synced to the phone's offline mode (see [11 · Phone app](11-phone-app.md)).
 
 ## Claude plans
@@ -74,13 +80,23 @@ The **Local** group:
 
 If your network needs a proxy, set it in Settings › General › Network proxy (or in the welcome flow). Every model provider uses this proxy; only model servers on this computer (localhost, 127.0.0.1) connect directly. Pi Bot uses only the proxy entered here and never uses the system proxy on its own; if this computer is already using a proxy, its address is filled in for you and takes effect once you turn on **Use proxy**.
 
+## Video generation models
+
+After you save an API key for Google, OpenRouter or OpenAI, Pi Bot loads the provider’s video catalog and enables the models it finds. See the models and available prices under Settings › Models & API keys › Video models. Use **Enable video model** for a model you turned off or for a suggested ID the provider hasn’t confirmed.
+
+When Pi Bot can’t verify the catalog, it keeps your saved choices and labels the last known prices as cached, including on the video generation confirmation card.
+
+For a **Custom** provider, choose its **Video API**. Options include OpenAI-compatible Videos, Gemini Veo, Kling, Volcengine Ark and Agnes. Enter the provider API key. If you use Kling's access key and secret key, enter them in the same field as `access-key:secret-key`. Pi Bot saves credentials in the system secret store. Under **Video models**, select a model returned by **Fetch models** or enter its exact ID. Add a per-second or per-clip USD rate if you know it so the card can estimate the cost.
+
+Video models are available to the Bot's video tool and are separate from its chat model. Set a default video model in the chat Bot's profile. On desktop, you can also switch to another configured model on the approval card if it supports the request.
+
 ## Web search
 
 **Web search** on the same page picks the service Bots use to search the web. The selected service receives your search terms, and choosing it is your consent:
 
 - **No API key (automatic)**: tries DuckDuckGo first, then Bing if it can't connect. Keyless services also ask in chat on the first search.
 - **DuckDuckGo**, **Bing**: no account needed; may be rate-limited.
-- **Brave Search API**, **Tavily**: enter an API key.
+- **Brave Search API**, **Tavily**, **Keenable**: enter an API key. These are optional; nothing changes unless you pick one.
 - **Self-hosted SearXNG**: enter your service address; only that address is allowed.
 
 ## A different model per Bot
