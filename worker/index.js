@@ -30,7 +30,13 @@ const FEEDS = {
   '/updates/latest.yml': { source: 'auto', platform: 'win32' },
   '/updates/latest-linux.yml': { source: 'auto', platform: 'linux' },
   '/updates/stable.json': { source: 'manual', platform: 'unknown' },
+  // The Android app checks at startup at most once a day and sends no Pi Bot User-Agent.
+  '/updates/android.json': { source: 'android', platform: 'android' },
 };
+// Daily active installs without telemetry (owner 2026-12-02): from 0.1.3 the desktop's first
+// automatic check of each UTC day carries this fixed header, and it is counted once more as
+// source 'daily'. No identifier is sent or stored.
+const DAILY_HEADER = 'x-pibot-daily';
 const AGENT = /^PiBot\/(\d{1,4}\.\d{1,4}\.\d{1,4}|unknown) \((darwin|win32|linux|unknown); (x64|arm64|unknown)\)$/;
 const KEEP_DAYS = 400;
 const MAX_KEYS_PER_DAY = 300;
@@ -54,6 +60,7 @@ export function updateKey(pathname, agent) {
     const platform = feed.platform === 'unknown' ? match[2] : feed.platform;
     return [feed.source, match[1], platform, match[3]].join('|');
   }
+  if (feed.source === 'android') return ['android', 'unknown', 'android', 'unknown'].join('|');
   // Before A66: electron-updater sent "electron-builder", the manual check Node's default.
   if ((feed.source === 'auto' && agent === 'electron-builder') || (feed.source === 'manual' && agent === 'node'))
     return [feed.source, 'unknown', feed.platform, 'unknown'].join('|');
@@ -404,7 +411,12 @@ export default {
       const response = await env.ASSETS.fetch(request);
       const key = request.method === 'GET' && (response.ok || response.status === 304) ? updateKey(url.pathname, request.headers.get('user-agent')) : undefined;
       // Counting never delays or fails the update check itself.
-      if (key && env.COUNTER) ctx.waitUntil(counter(env).add(new Date().toISOString().slice(0, 10), key).catch(() => {}));
+      if (key && env.COUNTER) {
+        const day = new Date().toISOString().slice(0, 10);
+        const daily = key.startsWith('auto|') && request.headers.get(DAILY_HEADER) === '1';
+        ctx.waitUntil(counter(env).add(day, key).catch(() => {}));
+        if (daily) ctx.waitUntil(counter(env).add(day, `daily|${key.slice('auto|'.length)}`).catch(() => {}));
+      }
       return response;
     }
     if (!url.pathname.startsWith(PREFIX)) {
