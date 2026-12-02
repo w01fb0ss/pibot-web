@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const sourceRepository = 'https://github.com/w01fb0ss/PiBot';
+import { appEntity, sourceRepository } from './app-entity.mjs';
 
 export function productIdentity(config, lang, escape) {
   if (!/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(config.version)) throw new Error('Invalid public release version');
@@ -27,7 +27,7 @@ export function productIdentity(config, lang, escape) {
       section('公开版本与源码入口', `<p>当前公开版本为 <strong>v${version}</strong>。下载页列出桌面版、Android 手机版和执行端的安装包。</p><p>Pi Bot 采用 <a href="${sourceRepository}/blob/main/LICENSE">Apache 2.0 许可证</a>开源。你可以在 GitHub 查看 <a href="${sourceRepository}">Pi Bot 官方源码</a>。</p>`),
       section('任务和数据在哪里运行？', `<p>聊天记录、设置、记忆和操作记录保存在你的电脑上。使用在线模型时，完成任务所需的内容会发给你选定的模型服务商；使用本地模型、连接外部应用时的数据边界各不相同。</p><p>${link('/guides/privacy-and-security/', '查看数据流转与隐私说明')}，以及${link('/guides/approvals-and-permissions/', '了解权限与审批如何工作')}。</p>`),
     ].join(''),
-    schema: { '@type': 'SoftwareApplication', '@id': 'https://pibot.space/#desktop-app', name: 'Pi Bot', alternateName: 'PiBot', url: `https://pibot.space${prefix}/`, operatingSystem: 'macOS, Windows, Linux', applicationCategory: 'ProductivityApplication', softwareVersion: config.version, installUrl: `https://pibot.space${prefix}/download/` },
+    schema: appEntity(lang),
   };
   const releases = releaseHistoryPage(config, lang, escape, link);
   return [about, releases];

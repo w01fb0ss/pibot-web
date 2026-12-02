@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { parse, parseFragment, serialize, serializeOuter } from 'parse5';
 import { english } from '../public/translations.js';
 import { origin, sitePath, siteLink, languageTags, alternateLinks } from './site-locales.mjs';
+import { appEntity } from './app-entity.mjs';
 
 const textAttributes = new Set(['aria-label', 'title', 'alt']);
 const assetAttributes = new Set(['src', 'poster', 'href']);
@@ -59,7 +60,9 @@ function localize(node, lang, skipText = false) {
       return Object.fromEntries(Object.entries(value).map(([key, item]) => [key,
         ['url', 'installUrl'].includes(key) && typeof item === 'string' ? siteLink(item, lang) : rewrite(item)]));
     };
-    node.childNodes[0].value = JSON.stringify(rewrite(JSON.parse(node.childNodes[0].value))).replaceAll('<', '\\u003c');
+    const data = rewrite(JSON.parse(node.childNodes[0].value));
+    if (Array.isArray(data['@graph'])) data['@graph'] = data['@graph'].map(item => item['@id'] === origin + '/#desktop-app' ? appEntity(lang) : item);
+    node.childNodes[0].value = JSON.stringify(data).replaceAll('<', '\\u003c');
   }
 
   const keepsSource = skipText || ['script', 'style'].includes(node.tagName) || Boolean(attribute('data-no-translate'));

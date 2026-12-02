@@ -20,3 +20,9 @@
 # Images and media rarely change; a replaced file with the same name may show for up to a day.
 /assets/*
   Cache-Control: public, max-age=86400
+
+# Plain-text maps for AI assistants (scripts/llms.mjs); UTF-8 keeps the Chinese sections readable.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

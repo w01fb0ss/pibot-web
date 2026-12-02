@@ -4,6 +4,8 @@ import { parse, parseFragment, serialize } from 'parse5';
 import { searchContent } from './search-content.mjs';
 import { localizedHomepage, sharedChrome, applyLegalChrome } from './build-homepage.mjs';
 import { buildManual } from './build-manual.mjs';
+import { appEntity } from './app-entity.mjs';
+import { writeLlmsFiles } from './llms.mjs';
 import { downloadStatsMarkup } from '../public/download-stats-view.js';
 import { guideDescriptions } from './guide-discovery.mjs';
 import { productIdentity } from './product-identity.mjs';
@@ -375,6 +377,7 @@ export async function buildSearchPages(output, config) {
     await rm(path.dirname(file), { recursive: true });
   }
 
+  const manuals = {};
   for (const [lang, copy] of Object.entries(searchContent)) {
     const render = options => frame({ ...options, lang, homepage: homepage[lang] });
     const articles = (await buildManual(output, lang)).map(article => {
@@ -382,6 +385,7 @@ export async function buildSearchPages(output, config) {
       if (!description) throw new Error(`Missing guide description: ${lang}/${article.slug}`);
       return { ...article, description };
     });
+    manuals[lang] = articles;
     for (const page of productIdentity(config, lang, escape)) await write(localized(page.route, lang), render(page));
     const guides = copy.guidesPage;
     await write(localized('/guides/', lang), render({
@@ -392,10 +396,7 @@ export async function buildSearchPages(output, config) {
     await write(localized('/download/', lang), render({
       route: '/download/', title: download.title(config.version), description: download.intro(config.version), heading: download.heading,
       body: downloadSections(config, lang),
-      schema: config.version && {
-        '@type': 'SoftwareApplication', '@id': origin + '/#desktop-app', name: 'Pi Bot',
-        operatingSystem: 'macOS, Windows, Linux', softwareVersion: config.version,
-      },
+      schema: appEntity(lang),
     }));
     for (const article of articles) {
       const route = `/guides/${article.slug}/`;
@@ -416,5 +417,6 @@ export async function buildSearchPages(output, config) {
   const stats = await assertSitemap(output, allRoutes, roleRoutes);
   const entries = allRoutes.map(route => `  <url><loc>${origin}${route}</loc></url>`).join('\n');
   await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
+  await writeLlmsFiles(output, manuals, config.version);
   console.log(`Built search pages: HTML=${stats.htmlCount} / sitemap=${stats.sitemapCount} / roles=${stats.roleCount}`);
 }

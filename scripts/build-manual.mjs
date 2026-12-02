@@ -165,6 +165,14 @@ export async function buildManual(output, locale) {
       : plainIntro(body.trim().split(/\n\s*\n/, 1)[0]);
     const env = { sections: [] };
     const html = slug === 'faq' ? renderFaq(body, md, env) : md.render(body, env);
-    return { slug, heading, description, sections: env.sections, html: html.replaceAll('<p></p>\n', '') };
+    // Plain Markdown for llms-full.txt: screenshots dropped, chapter links made absolute.
+    const markdown = body
+      .replace(/^[ \t]*!\[[^\]\n]*\]\([^)\n]*\)[ \t]*\n?/gm, '')
+      .replace(/^[ \t]*\[!\[[^\]\n]*\]\([^)\n]*\)\]\([^)\n]*\)[ \t]*\n?/gm, '')
+      .replace(/\]\(([^)\s]+)\)/g, (match, href) => {
+        const local = localizeGuideLink(href, prefix);
+        return `](${local.startsWith('/') ? 'https://pibot.space' + local : local})`;
+      });
+    return { slug, heading, description, markdown, sections: env.sections, html: html.replaceAll('<p></p>\n', '') };
   }));
 }
