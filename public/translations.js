@@ -1,7 +1,12 @@
 // Source copy is Chinese. Keeping text-node translations preserves links, icons and markup.
 // A trailing space keeps English sentences apart where a <br class="desktop-br"> is hidden on phones.
 export const english = {
-"60 秒看 Pi Bot 怎么干活":"See Pi Bot at work in 60 seconds",
+"看 Pi Bot 怎么干活":"See Pi Bot at work",
+"真实 App 录屏，各一分钟左右：最新的 0.1.3，以及群组自己推进的 0.0.3。":"Real screen recordings, about a minute each: the latest 0.1.3, and 0.0.3 with groups moving on their own.",
+"0.1.3 · 把 Claude Code、Codex 拉进同一个群，手机上点批准":"0.1.3 · Claude Code and Codex in one group, approvals on your phone",
+"0.0.3 · 群组自己推进，文件送到你手里":"0.0.3 · Groups move on their own, files reach you",
+"Pi Bot 0.1.3 介绍视频":"Pi Bot 0.1.3 (video)",
+"App 实际界面录屏 · 示例数据 · 中英双语字幕 · 等待的部分已加速":"Real app recording · sample data · Chinese and English captions · waiting parts sped up",
 "真实 App 录屏：群组自己推进，文件送到你手里，每一步都能核对，手机上也能看进度。":"A real screen recording: groups move on their own, files reach you, every step can be checked, and your phone follows along.",
 "App 实际界面录屏 · 示例数据 · 等待的部分已加速":"Real app recording · sample data · waiting parts sped up",
 "Pi Bot 60 秒介绍视频":"Pi Bot in 60 seconds (video)",

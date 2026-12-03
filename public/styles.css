@@ -107,6 +107,10 @@ figcaption{margin-top:14px;font-size:12.5px;color:var(--text2);text-align:center
 /* ---- Sections ---- */
 .video-section,.flow-section,.capabilities-section,.control-section,.download-section,.faq-section{padding-top:112px}
 .video-frame{margin:0 auto;max-width:1080px}
+.video-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1280px;margin:0 auto}
+.video-pair .video-frame{max-width:none;margin:0;min-width:0}
+.video-title{margin:0 0 12px;font-size:17px;line-height:1.4;font-weight:600;color:var(--text)}
+@media(max-width:900px){.video-pair{grid-template-columns:1fr;gap:36px;max-width:720px}}
 .video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;box-shadow:var(--site-shadow-lg);background:var(--card)}
 .section-heading{margin-bottom:40px}
 .section-heading>p{margin-top:16px;max-width:640px}
@@ -372,6 +376,7 @@ dialog .dialog-footnote{font-size:12px;margin-top:20px}
   .desktop-br{display:none}
   .video-section,.flow-section,.capabilities-section,.control-section,.download-section,.faq-section{padding-top:80px}
   .video-frame video{border-radius:14px}
+  .video-title{font-size:16px}
   .section-heading{margin-bottom:28px}
   .eyebrow{font-size:12px}
   h3{font-size:17px}
