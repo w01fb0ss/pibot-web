@@ -16,7 +16,22 @@ On this page:
 
 ## Install
 
-Download the Android app package (APK) from the [official download page](https://pibot.space/en/download/). After installation, open Pi Bot and pair it from the first-launch screen. An iOS version isn’t available for download yet.
+Download the Android app package (APK) from the [official download page](https://pibot.space/en/download/). After installation, open Pi Bot and pair it from the first-launch screen.
+
+### iOS: no download yet, but you can build it
+
+The iOS app is open source and shares its code with the Android app (`apps/mobile`). There's no download yet because our Apple Developer account is still under review: without it the app can't go on TestFlight or the App Store, and an app signed with a free Apple ID installs only on the signer's own iPhone, so it can't be shared. A download will follow once the review is through.
+
+Until then, if you have a Mac with Xcode you can build it and install it on an iPhone or iPad running iOS 16.4 or later:
+
+1. Install Xcode from the App Store and open it once, install CocoaPods (`brew install cocoapods`), and run `pnpm install` at the repository root.
+2. Generate the iOS project: `cd apps/mobile && npx expo prebuild --platform ios --clean`.
+3. Open the `.xcworkspace` in `apps/mobile/ios/` in Xcode. Under Signing & Capabilities, pick your own Apple ID (Personal Team). If Xcode says the bundle identifier is taken, change it to your own in the local project.
+4. Connect the iPhone, turn on Settings › Privacy & Security › Developer Mode, then choose the iPhone in Xcode and run. If the app won't open the first time, trust your developer app under Settings › General › VPN & Device Management.
+
+Limits of a free Apple ID: the signature expires after 7 days (run it from Xcode again; your data stays), there are no background push notifications (alerts while the app is open or just backgrounded still work), Share to Pi Bot isn't available, and iOS never lets apps read SMS verification codes, so a Bot asks you to type one instead. Pairing, chat, approvals and reconnecting have been tested on the simulator; pairing, direct connection and reconnecting after switching away have been tested on a real iPhone.
+
+The full build guide, with the simulator, Release builds, a paid developer account and fixes for common problems, is in [apps/mobile/docs/ios-build.md](../../../apps/mobile/docs/ios-build.md).
 
 ## Update the Android app
 
@@ -38,15 +53,16 @@ If your version has no in-app update option, you can download the new APK from t
 
 The text below the switch explains what the relay sees: IP addresses, connection times, frame sizes and presence. It only forwards end-to-end encrypted data and stores no chats; the official relay only counts connections per day, without room IDs or IP addresses. Push notifications pass through the relay to Expo and contain no chat or approval content.
 
-**Advanced** lets you switch to a self-hosted relay, set the computer name, choose the direct connection mode (LAN only / Allow NAT traversal), keep the computer awake while remote access is on, and turn local network discovery on or off:
+**Advanced** lets you switch to a self-hosted relay, set the computer name, choose the direct connection mode (Same network only / Across networks (automatic)), keep the computer awake while remote access is on, and turn local network discovery on or off:
 
 ![Devices · Advanced](../images/en/devices-advanced.png)
 
-**Direct connection** defaults to **Allow NAT traversal**: on the same local network the devices connect directly over the LAN; on different networks both ends ask a STUN service for their public address and try a direct connection through NAT; only when neither works does traffic go through the relay. STUN only sees the public IP and never handles data; chats and files stay end-to-end encrypted.
+**Direct connection** defaults to **Across networks (automatic)**: on the same local network the devices connect directly over the LAN; on different networks both ends ask a STUN service for their public address and try a direct connection through NAT; only when neither works does traffic go through the relay. STUN only sees the public IP and never handles data; chats and files stay end-to-end encrypted.
 
-- **Use another STUN service**: Settings › Devices › Advanced › **STUN address**. Enter `stun:host[:port]`, for example `stun:stun.example.com:3478`, without a user name, password, path or query; TURN is not supported. The default is Cloudflare's `stun:stun.cloudflare.com:3478`.
+- **Choose the STUN service**: Settings › Devices › Advanced › **Public address lookup (STUN)** has four choices. **Auto** (the default for new installs) compares Cloudflare's (`stun:stun.cloudflare.com:3478`) and Bilibili's (`stun:stun.chat.bilibili.com:3478`) public STUN once on each network and then uses whichever answered faster, usually Bilibili from mainland China. **Cloudflare** (the earlier default, kept after upgrading) and **Bilibili** ask only that service. **Custom** takes `stun:host[:port]`, for example `stun:stun.example.com:3478`, without a user name, password, path or query; TURN is not supported. **Test speed** sends one lookup to each service and shows the response times; nothing is measured until you press it. Phones and runners use the service this computer chose.
   The Docker self-hosting image includes a coturn STUN endpoint; use its `stun:` address.
-- **Send no STUN requests at all**: set Direct connection to **LAN only**. Devices then connect directly only on the same local network and use the relay otherwise.
+- **Send no STUN requests at all**: set Direct connection to **Same network only**. Devices then connect directly only on the same local network and use the relay otherwise.
+- **See which path is in use**: on the devices page, each paired device shows whether it is connected directly or through the relay, why it uses the relay and how to get a direct connection, and the measured latency of both. When both ends have public IPv6, IPv6 direct connections work too.
 - Runners (chapter 10) follow the same direct-connection rules.
 
 ## Pair
@@ -111,7 +127,7 @@ Limits:
 - The phone's privacy ledger lists requests sent from the phone while offline: which provider, which model, how many messages, never the content.
 - Revoking or unpairing clears the keys on the phone.
 
-If the phone is authorized for a runner (**Runners it can direct** on the devices page), it can also direct that runner to run commands and read or write files while the computer is offline. Every operation is confirmed on the phone; YOLO and remembered approvals can't answer. The authorization lasts 24 hours and is renewed early while the computer is online.
+If the phone is authorized for a runner (**Runners it can direct** on the devices page), it can also direct that runner to run commands and read or write files while the computer is offline. Every operation is confirmed on the phone; auto-approve mode and remembered approvals can't answer. The authorization lasts 24 hours and is renewed early while the computer is online.
 
 ## Notifications, wake-up and staying connected
 
@@ -119,6 +135,7 @@ If the phone is authorized for a runner (**Runners it can direct** on the device
 
 - The phone gets a notification when a Bot needs your approval or a task finishes. The title is only the Bot's or group's name ("Pi Bot" for notifications that arrive as a push), and the text is a fixed short sentence, never chat or approval content; tapping one opens the app and reloads.
 - When the computer needs one of the phone's capabilities, it can wake the phone app with a high-priority push.
+- After the computer wakes from sleep or changes networks, phone and runner connections come back by themselves, with no new pairing; sessions also survive the relay switching rooms.
 - On Android you can turn on **Stay connected** to keep the connection with a foreground service (off by default; uses more battery).
 
 ## Unpair

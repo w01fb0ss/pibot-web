@@ -40,7 +40,8 @@ const screenshotCaption = {
 const guideVideos = new Map([
   ['pibot-group-pause', { width: 1920, height: 1080 }],
 ]);
-const githubDocs = 'https://github.com/w01fb0ss/PiBot/blob/main/docs/';
+const githubRepo = 'https://github.com/w01fb0ss/PiBot/blob/main/';
+const githubDocs = githubRepo + 'docs/';
 
 const freshShots = new Set([
   'welcome-intro', 'welcome-model-openrouter', 'welcome-model-chatgpt', 'welcome-model-ollama',
@@ -71,6 +72,9 @@ function localizeGuideLink(href, prefix) {
   // Other repository docs (privacy notes) are read on GitHub.
   const doc = href.match(/^\.\.\/\.\.\/((?:privacy)\/(?:zh|en)\/[a-z0-9-]+\.md(?:#.*)?)$/);
   if (doc) return githubDocs + doc[1];
+  // Docs that live elsewhere in the app repository (the iOS build guide) are read on GitHub too.
+  const repo = href.match(/^\.\.\/\.\.\/\.\.\/((?:apps)\/[A-Za-z0-9_./-]+\.md(?:#.*)?)$/);
+  if (repo) return githubRepo + repo[1];
   return href;
 }
 
