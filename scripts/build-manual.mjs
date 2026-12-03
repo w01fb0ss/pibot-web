@@ -78,6 +78,19 @@ function localizeGuideLink(href, prefix) {
   return href;
 }
 
+// Question/answer pairs as plain text, for the FAQ page's FAQPage structured data.
+function faqPairs(body, md) {
+  const plain = text => md.render(text).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const pairs = [];
+  for (const section of body.split(/(?=^## )/m)) {
+    if (!section.startsWith('## ')) continue;
+    const [, ...questions] = section.split(/^\*\*(.+?)\*\*\s*$/m);
+    for (let index = 0; index < questions.length; index += 2) pairs.push([questions[index].trim(), plain(questions[index + 1] ?? '')]);
+  }
+  return pairs.filter(([question, answer]) => question && answer);
+}
+
 function renderFaq(body, md, env) {
   return body.split(/(?=^## )/m).filter(Boolean).map(section => {
     if (!section.startsWith('## ')) return md.render(section, env);
@@ -177,6 +190,7 @@ export async function buildManual(output, locale) {
         const local = localizeGuideLink(href, prefix);
         return `](${local.startsWith('/') ? 'https://pibot.space' + local : local})`;
       });
-    return { slug, heading, description, markdown, sections: env.sections, html: html.replaceAll('<p></p>\n', '') };
+    const faq = slug === 'faq' ? faqPairs(body, md) : undefined;
+    return { file: `${locale}/${file}.md`, slug, heading, description, markdown, faq, sections: env.sections, html: html.replaceAll('<p></p>\n', '') };
   }));
 }

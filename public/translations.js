@@ -1,6 +1,9 @@
 // Source copy is Chinese. Keeping text-node translations preserves links, icons and markup.
 // A trailing space keeps English sentences apart where a <br class="desktop-br"> is hidden on phones.
 export const english = {
+"Pi Bot 0.1.3：把 Claude Code、Codex 拉进同一个群，手机上点批准":"Pi Bot 0.1.3: Claude Code and Codex in one group chat, approvals on your phone",
+"真实 App 录屏，中英双语字幕：统筹拆计划，Claude Code 写代码、Codex 审查，高危操作在手机上批准；Pi 派活、Bot 用你的浏览器、记忆、生图和生视频。":"A real app recording with Chinese and English captions: the coordinator splits the plan, Claude Code writes the code and Codex reviews it, and risky steps are approved on the phone; also Pi handing out work, Bots in your own browser, memory, and image and video generation.",
+"60 秒看 Pi Bot 怎么干活":"See Pi Bot at work in 60 seconds",
 "看 Pi Bot 怎么干活":"See Pi Bot at work",
 "真实 App 录屏，各一分钟左右：最新的 0.1.3，以及群组自己推进的 0.0.3。":"Real screen recordings, about a minute each: the latest 0.1.3, and 0.0.3 with groups moving on their own.",
 "0.1.3 · 把 Claude Code、Codex 拉进同一个群，手机上点批准":"0.1.3 · Claude Code and Codex in one group, approvals on your phone",
@@ -160,7 +163,7 @@ export const english = {
 "下载与安装说明":"The download and installation page",
 "列出了当前版本和各平台安装包。":" lists the current release and installers for each platform.",
 "Pi Bot 官网｜开源本地 AI 助手与多 Bot 协作":"Pi Bot | Open-Source Local AI Assistant for Multi-Bot Teamwork",
-"Pi Bot 是开源本地 AI 助手。多个 Bot 可以在你的电脑上分工、交接任务和处理文件。支持 Windows、macOS、Linux，可配对 Android 手机远程审批。":"Pi Bot is an open-source local AI assistant. Multiple Bots divide work, hand off tasks and handle files on your computer. Runs on Windows, macOS and Linux, and pairs with an Android phone for remote approvals.",
+"Pi Bot 是开源本地 AI 助手。多个 Bot 在你的电脑上分工、交接任务和处理文件，Claude Code、Codex 等编程助手也能作为 Bot 加入。支持 Windows、macOS、Linux，可配对 Android 手机远程审批。":"Pi Bot is an open-source local AI assistant. Multiple Bots divide work, hand off tasks and handle files on your computer, and coding agents such as Claude Code and Codex can join as Bots. Runs on Windows, macOS and Linux, and pairs with an Android phone for remote approvals.",
 "你的本地 AI 团队":"Your local AI team",
 "下载和使用指南":"Downloads and guides",
 "全部下载与安装说明":"All downloads and installation instructions",

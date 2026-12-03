@@ -1,5 +1,6 @@
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { parse, parseFragment, serialize } from 'parse5';
 import { searchContent } from './search-content.mjs';
 import { localizedHomepage, sharedChrome, applyLegalChrome } from './build-homepage.mjs';
@@ -14,6 +15,20 @@ import { sitePath, alternateLinks, localizePageLinks } from './site-locales.mjs'
 const origin = 'https://pibot.space';
 const home = { zh: '/cn/', en: '/en/' };
 const languages = { zh: 'zh-CN', en: 'en' };
+
+// A guide chapter's last real change, from the website repository's history: it becomes the page's
+// dateModified and its sitemap lastmod. Uncommitted edits and builds outside a git checkout get none
+// rather than a build-time date that would claim every page changed.
+function guideModified(file) {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', `content/guides/${file}`], {
+      cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
+  } catch {
+    return undefined;
+  }
+}
 const downloads = [
   ['mac-arm64', 'mac-x64', 'windows', 'linux'],
   ['android'],
@@ -194,7 +209,7 @@ async function assertSitemap(output, routes, roleRoutes) {
   return { htmlCount: htmlFiles.length, sitemapCount: uniqueRoutes.length, roleCount: roleRoutes.length };
 }
 
-function frame({ route, lang, title, description, heading, body, homepage, schema, showLead = true }) {
+function frame({ route, lang, title, description, heading, body, homepage, schema, modified, showLead = true }) {
   const copy = searchContent[lang];
   const canonical = origin + localized(route, lang);
   const chrome = sharedChrome(homepage, lang, route);
@@ -216,6 +231,7 @@ function frame({ route, lang, title, description, heading, body, homepage, schem
       '@id': canonical + '#page', url: canonical, name: heading, headline: title,
       description, inLanguage: languages[lang], mainEntityOfPage: canonical,
       isPartOf: { '@id': origin + '/#website' }, about: { '@id': origin + '/#desktop-app' },
+      ...(modified && { dateModified: modified }),
     }, ...(schema ? [schema] : [])],
   }).replaceAll('<', '\\u003c');
   return `<!doctype html>
@@ -378,6 +394,7 @@ export async function buildSearchPages(output, config) {
   }
 
   const manuals = {};
+  const lastModified = new Map();
   for (const [lang, copy] of Object.entries(searchContent)) {
     const render = options => frame({ ...options, lang, homepage: homepage[lang] });
     const articles = (await buildManual(output, lang)).map(article => {
@@ -404,9 +421,15 @@ export async function buildSearchPages(output, config) {
       const example = walkthrough
         ? `<h2 class="guide-example-title">${escape(copy.workflowExample)}</h2>${await workflowSections(output, lang, walkthrough.sections)}`
         : '';
+      const modified = guideModified(article.file);
+      if (modified) lastModified.set(localized(route, lang), modified);
+      const faqSchema = article.faq?.length && {
+        '@type': 'FAQPage', '@id': origin + localized(route, lang) + '#faq', inLanguage: languages[lang],
+        mainEntity: article.faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+      };
       await write(localized(route, lang), render({
         route, title: `${article.heading} | Pi Bot`, description: article.description,
-        heading: article.heading, showLead: true,
+        heading: article.heading, showLead: true, modified, schema: faqSchema || undefined,
         body: chapterLayout(article, example, lang, articles),
       }));
     }
@@ -415,7 +438,10 @@ export async function buildSearchPages(output, config) {
   const roleRoutes = await standardizeRolePages(output);
   const allRoutes = [...routes, ...roleRoutes];
   const stats = await assertSitemap(output, allRoutes, roleRoutes);
-  const entries = allRoutes.map(route => `  <url><loc>${origin}${route}</loc></url>`).join('\n');
+  const entries = allRoutes.map(route => {
+    const modified = lastModified.get(route);
+    return `  <url><loc>${origin}${route}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
+  }).join('\n');
   await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
   await writeLlmsFiles(output, manuals, config.version);
   console.log(`Built search pages: HTML=${stats.htmlCount} / sitemap=${stats.sitemapCount} / roles=${stats.roleCount}`);

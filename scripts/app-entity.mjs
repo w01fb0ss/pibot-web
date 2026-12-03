@@ -7,8 +7,8 @@ export const sourceRepository = 'https://github.com/w01fb0ss/PiBot';
 const releases = JSON.parse(readFileSync(new URL('../public/releases.json', import.meta.url), 'utf8'));
 
 export const appSummary = {
-  zh: 'Pi Bot 是开源本地 AI 助手。多个 Bot 可以在你的电脑上分工、交接任务和处理文件。支持 Windows、macOS、Linux，可配对 Android 手机远程审批。',
-  en: 'Pi Bot is an open-source local AI assistant. Multiple Bots divide work, hand off tasks and handle files on your computer. Runs on Windows, macOS and Linux, and pairs with an Android phone for remote approvals.',
+  zh: 'Pi Bot 是开源本地 AI 助手。多个 Bot 在你的电脑上分工、交接任务和处理文件，Claude Code、Codex 等编程助手也能作为 Bot 加入。支持 Windows、macOS、Linux，可配对 Android 手机远程审批。',
+  en: 'Pi Bot is an open-source local AI assistant. Multiple Bots divide work, hand off tasks and handle files on your computer, and coding agents such as Claude Code and Codex can join as Bots. Runs on Windows, macOS and Linux, and pairs with an Android phone for remote approvals.',
 };
 
 export function appEntity(lang) {

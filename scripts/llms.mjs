@@ -33,6 +33,8 @@ export async function writeLlmsFiles(output, articles, version) {
     '- Models: bring your own: cloud providers with your API key, a ChatGPT subscription login, or local models such as Ollama',
     '- Data: chats, settings, memory and the audit log stay on your computer; no telemetry. Content needed for a task goes only to the model provider you choose',
     '- Safety: every Bot tool call goes through permission checks; risky actions wait for your approval and are recorded',
+    '- Coding agents: Claude Code, Codex, Cursor, OpenCode, Antigravity and other ACP agents already on the computer can join as Bots and work in groups with the others; they keep their own sign-in and billing, run in Pi Bot\'s sandbox and follow the same permission rules',
+    '- Phone: the Android app pairs with the desktop (end-to-end encrypted, direct or through a relay) to chat, follow tasks and answer approvals away from the computer. iOS shares the open-source code; no download yet while the Apple developer account is under review, and it can be built with Xcode',
     '- Other products and projects are also called Pi Bot or PiBot; this file describes the desktop app at pibot.space',
   ].filter(Boolean);
   const index = [

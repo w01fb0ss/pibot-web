@@ -59,7 +59,10 @@ function localize(node, lang, skipText = false) {
       if (Array.isArray(value)) return value.map(rewrite);
       if (!value || typeof value !== 'object') return value;
       return Object.fromEntries(Object.entries(value).map(([key, item]) => [key,
-        ['url', 'installUrl'].includes(key) && typeof item === 'string' ? siteLink(item, lang) : rewrite(item)]));
+        ['url', 'installUrl'].includes(key) && typeof item === 'string' ? siteLink(item, lang)
+          // Video titles and descriptions are written in Chinese and translated like page text.
+          : lang === 'en' && value['@type'] === 'VideoObject' && ['name', 'description'].includes(key) && typeof item === 'string' ? translate(item)
+          : rewrite(item)]));
     };
     const data = rewrite(JSON.parse(node.childNodes[0].value));
     if (Array.isArray(data['@graph'])) data['@graph'] = data['@graph'].map(item => item['@id'] === origin + '/#desktop-app' ? appEntity(lang) : item);
