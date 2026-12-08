@@ -30,12 +30,28 @@ const zh = {
   downloadPage: {
     title: version => `Pi Bot 下载｜Windows、macOS、Linux 桌面版 v${version}`,
     heading: '下载 Pi Bot',
-    intro: version => `下载 Pi Bot 桌面版 v${version}，支持 macOS（Apple 芯片与 Intel）、Windows 和 Linux。应用内更新失败时，可以下载完整安装包。本站也提供 Android 版和执行端。`,
+    intro: version => `下载 Pi Bot 桌面版 v${version}，支持 macOS（Apple 芯片与 Intel）、Windows 和 Linux。应用内更新失败时，可以下载完整安装包。本站也提供 Android 版、执行端与浏览器扩展。`,
     installation: '安装与首次打开',
     mac: '如果 macOS 首次打开时提示无法验证 Pi Bot，请先确认安装包来自本站。若决定继续，尝试打开后可在「系统设置 → 隐私与安全性」中对 Pi Bot 点「仍要打开」。',
     apple: 'Apple 官方说明',
-    other: 'Windows 运行 EXE 安装包。Linux 下载 AppImage 后赋予运行权限再打开。Android 安装 APK 后，在桌面端打开「设置 → 设备」添加手机，再扫码配对。',
+    other: 'Windows 运行 EXE 安装包。Linux 下载 AppImage 后赋予运行权限再打开。Android 安装 APK 后，在桌面端打开「设置 → 远程访问」添加手机，再扫码配对。浏览器扩展安装后会自动与本机 Pi Bot 桌面版建立桥接。',
     versions: '这里列出当前公开发布的安装包。请按设备选择对应平台和芯片。',
+    browserExtension: {
+      heading: '浏览器扩展',
+      intro: '安装 Pi Bot Browser 扩展后，Bot 可直接在你平时使用的浏览器里工作，复用已有登录状态，且仅操作专用的 Pi Bot 标签页分组。',
+      items: [
+        {
+          name: 'Chrome / Edge / Brave（Chromium 浏览器）',
+          action: 'Chrome 网上应用店 ↗',
+          url: 'https://chromewebstore.google.com/detail/pi-bot-browser/pnjdgninncjgoedhbaiollbhkhfmlngl',
+        },
+        {
+          name: 'Firefox',
+          action: 'Firefox 附加组件 ↗',
+          url: 'https://addons.mozilla.org/firefox/addon/pibot-browser/',
+        },
+      ],
+    },
   },
   articles: [
     {
@@ -93,12 +109,28 @@ const en = {
   downloadPage: {
     title: version => `Download Pi Bot v${version} | macOS, Windows & Linux`,
     heading: 'Download Pi Bot',
-    intro: version => `Get Pi Bot desktop v${version} for macOS, Windows, and Linux. Download the full installer if the in-app update fails. Android and Runner downloads are also available.`,
+    intro: version => `Get Pi Bot desktop v${version} for macOS, Windows, and Linux. Download the full installer if the in-app update fails. Android, Runner, and browser extension downloads are also available.`,
     installation: 'Installation and first launch',
     mac: 'If macOS says it cannot verify Pi Bot when you first open it, check that you downloaded it from this site. If you choose to proceed, try opening it first, then find Pi Bot in System Settings → Privacy & Security and click Open Anyway.',
     apple: 'Apple Support instructions',
-    other: 'Run the EXE installer on Windows. On Linux, make the AppImage executable before launching it. On Android, install the APK and follow the desktop app’s remote pairing instructions to scan the QR code.',
+    other: 'Run the EXE installer on Windows. On Linux, make the AppImage executable before launching it. On Android, install the APK and follow the desktop app’s remote pairing instructions to scan the QR code. The browser extension connects automatically to your local Pi Bot desktop app once installed.',
     versions: 'Choose the installer for your device and processor.',
+    browserExtension: {
+      heading: 'Browser extension',
+      intro: 'Install Pi Bot Browser to let Bots work inside your regular browser with your signed-in sessions, scoped to a dedicated Pi Bot tab group.',
+      items: [
+        {
+          name: 'Chrome / Edge / Brave (Chromium)',
+          action: 'Chrome Web Store ↗',
+          url: 'https://chromewebstore.google.com/detail/pi-bot-browser/pnjdgninncjgoedhbaiollbhkhfmlngl',
+        },
+        {
+          name: 'Firefox',
+          action: 'Firefox Add-ons ↗',
+          url: 'https://addons.mozilla.org/firefox/addon/pibot-browser/',
+        },
+      ],
+    },
   },
   articles: [
     {

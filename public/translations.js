@@ -173,6 +173,7 @@ export const english = {
 "你的本地 AI 团队":"Your local AI team",
 "下载和使用指南":"Downloads and guides",
 "全部下载与安装说明":"All downloads and installation instructions",
+"浏览器扩展（Chrome / Firefox）":"Browser extension (Chrome / Firefox)",
 "Pi Bot 使用指南":"Pi Bot guides",
 "使用指南":"Guides",
 "桌面版正式上线":"Desktop app is live",

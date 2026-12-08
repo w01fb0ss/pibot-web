@@ -357,9 +357,14 @@ function downloadSections(config, lang) {
   const current = config.version ? `<p><strong>${copy.available} · v${escape(config.version)}</strong> · <a href="/releases/#v${escape(config.version)}">${releasesLabel}</a></p>` : '';
   const mac = (availablePlatforms['mac-x64']?.url || availablePlatforms['mac-arm64']?.url)
     ? `<p>${escape(page.mac)} <a href="https://support.apple.com/${lang === 'en' ? 'en-us' : 'zh-cn'}/102445">${page.apple}</a></p>` : '';
+  const ext = page.browserExtension;
+  const extensionSection = ext?.items?.length
+    ? `<section id="browser-extension" class="reading-section"><h2>${escape(ext.heading)}</h2><p>${escape(ext.intro)}</p><ul class="installer-list">${ext.items.map(item => `<li><strong>${escape(item.name)}</strong><a class="button" href="${escape(item.url)}" target="_blank" rel="noopener" aria-label="${escape(ext.heading + ' · ' + item.name)}">${escape(item.action)}</a></li>`).join('\n')}</ul></section>`
+    : '';
   return `<div class="reading-section">${current}<p>${escape(page.versions)}</p></div>
   <section id="download-statistics" class="download-statistics" data-download-stats="detailed" data-no-translate aria-label="${lang === 'en' ? 'Website download click statistics' : '官网下载点击统计'}" aria-busy="true">${downloadStatsMarkup(lang, true)}</section>
   ${groups.join('\n')}
+  ${extensionSection}
   <section id="installation" class="reading-section"><h2>${page.installation}</h2>${mac}<p>${escape(page.other)}</p></section>`;
 }
 

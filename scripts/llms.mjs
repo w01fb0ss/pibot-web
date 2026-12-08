@@ -11,7 +11,7 @@ const url = (route, lang) => origin + sitePath(route, lang);
 function pages(lang) {
   const en = lang === 'en';
   return [
-    ['/download/', en ? 'Download' : '下载', en ? 'Installers for macOS, Windows, Linux, the Android app and the Runner.' : 'macOS、Windows、Linux 安装包，Android 手机版和执行端。'],
+    ['/download/', en ? 'Download' : '下载', en ? 'Installers for macOS, Windows, Linux, the Android app, the Runner, and Chrome/Firefox browser extensions.' : 'macOS、Windows、Linux 安装包，Android 手机版、执行端与 Chrome/Firefox 浏览器扩展。'],
     ['/releases/', en ? 'Releases' : '版本记录', en ? 'What each version changed and how to update.' : '每个版本改了什么、怎么升级。'],
     ['/guides/', en ? 'User guide' : '使用手册', en ? 'The full manual with screenshots.' : '带截图的完整使用手册。'],
     ['/roles/', en ? 'Role library' : '角色库', en ? 'Official Bot roles and group templates.' : '官方 Bot 角色和群聊模板。'],
