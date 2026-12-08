@@ -47,90 +47,175 @@ export function publicReleaseHistory(config) {
 }
 
 
-/** /releases/: the current version, the update path between versions and every version's notes. */
+/** /releases/: unified left-rail timeline with a sticky version index. */
 function releaseHistoryPage(config, lang, escape, link) {
   const en = lang === 'en';
   const t = en ? {
-    title: 'Pi Bot releases | Update path and what changed', heading: 'Pi Bot releases',
-    description: 'What each Pi Bot version changed and how to update from the one before. Includes highlights from the app’s release notes.',
-    released: 'released', kinds: { fix: 'Urgent fix', feature: 'Feature release', beta: 'Public beta', first: 'First public release' },
+    title: 'Pi Bot releases | Changelog and update notes',
+    heading: 'Pi Bot releases',
+    description: 'Browse every Pi Bot release in chronological order, with highlights, fixes, and upgrade notes.',
+    kinds: { fix: 'Fix', feature: 'Feature', beta: 'Beta', first: 'First release' },
     parts: { desktop: 'Desktop', android: 'Android', runner: 'Runner' },
-    platforms: 'macOS / Windows / Linux', updatedHere: 'Updated in this version', unchanged: (v) => `Unchanged · works with desktop ${v}`,
-    installed: 'Already installed: <b>menu › Check for updates</b> updates in the app', fresh: 'First install:', download: 'Go to downloads',
-    manualInstall: 'To install or upgrade, download the installer for your platform.',
-    manualEdge: (version) => `<b>From v${version}: download and run the installer for your platform.</b>`,
-    notesLink: 'What changed ↓', path: 'Update path', updates: 'Updated: ', unchangedRest: (xs) => `${xs} unchanged.`, firstOf: (xs) => `First public release: ${xs}.`,
-    edge: (r) => `<b>From v${r.from.version}: in-app update, one step.</b> ${r.from.downloadMB?.windows ? `Windows downloads only the changed parts (about ${r.from.downloadMB.windows} MB of ${r.from.fullMB.windows} MB); ` : ''}macOS downloads the full update once (about ${r.from.downloadMB?.mac ?? '—'} MB) and only changed parts after that. Your data stays.`,
-    footnote: 'This history is updated with every release.',
+    downloadBtn: (v) => `Download v${v}`,
+    installed: 'Already installed: <b>Menu › Check for updates</b>',
+    manualInstall: 'Install or upgrade from the download page.',
+    allVersions: 'All versions',
+    tocTip: 'Desktop updates run in one click via Menu › Check for updates and keep all local chats, Bots, memories, and settings.',
+    updatedScope: (xs) => `Updated: ${xs}`,
+    moreItems: (n) => `Show ${n} more improvements & fixes`,
+    itemCount: (n) => `${n} items`,
+    collapse: 'Collapse',
+    footnote: 'This timeline is updated with every public release.',
   } : {
-    title: 'Pi Bot 版本记录｜更新路径与每个版本的更新内容', heading: 'Pi Bot 版本记录',
-    description: '每个版本更新了什么、从哪个版本怎么升级上来。收录应用发布说明中的主要改动。',
-    released: '发布', kinds: { fix: '紧急修复', feature: '功能版本', beta: '公开测试版', first: '首个公开版本' },
-    parts: { desktop: '桌面版', android: 'Android 手机版', runner: '执行端' },
-    platforms: 'macOS / Windows / Linux', updatedHere: '本次更新', unchanged: (v) => `未变 · 与桌面 ${v} 兼容`,
-    installed: '已安装 Pi Bot：<b>菜单 › 检查更新</b>，应用内直接升级', fresh: '第一次安装：', download: '前往下载页',
-    manualInstall: '安装或升级时，从下载页选择对应平台的安装包。',
-    manualEdge: (version) => `<b>从 v${version} 升级：下载对应平台的安装包并运行。</b>`,
-    notesLink: '查看本次更新内容 ↓', path: '更新路径', updates: '更新：', unchangedRest: (xs) => `${xs}不变。`, firstOf: (xs) => `首次公开：${xs}。`,
-    edge: (r) => `<b>从 v${r.from.version} 升级：应用内更新，一步到达。</b>${r.from.downloadMB?.windows ? `Windows 只下载变化的部分（约 ${r.from.downloadMB.windows} MB / 完整 ${r.from.fullMB.windows} MB）；` : ''}macOS 首次应用内更新下载完整包（约 ${r.from.downloadMB?.mac ?? '—'} MB），之后只下载变化部分。数据保留。`,
-    footnote: '版本记录会随每次发布更新。',
+    title: 'Pi Bot 版本记录｜更新内容与升级说明',
+    heading: '版本记录',
+    description: '按时间线浏览 Pi Bot 每个版本的新功能、修复与升级说明。',
+    kinds: { fix: '修复版', feature: '功能版', beta: '测试版', first: '首发版' },
+    parts: { desktop: '桌面版', android: 'Android', runner: '执行端' },
+    downloadBtn: (v) => `下载 v${v}`,
+    installed: '已安装：<b>菜单 › 检查更新</b>',
+    manualInstall: '从下载页获取对应平台安装包。',
+    allVersions: '所有版本',
+    tocTip: '桌面版可在「菜单 › 检查更新」一步升级，保留全部聊天、Bot、记忆与设置。',
+    updatedScope: (xs) => `本次更新：${xs}`,
+    moreItems: (n) => `展开其余 ${n} 项改进与修复`,
+    itemCount: (n) => `${n} 项`,
+    collapse: '收起',
+    footnote: '版本记录会随每次公开发布更新。',
   };
+
   const list = publicReleaseHistory(config);
   const current = list[0];
-  const sep = en ? ', ' : '、';
-  const badge = (r) => `<span class="rh-badge rh-${escape(r.kind === 'beta' ? 'feature' : r.kind)}">${escape(t.kinds[r.kind] ?? r.kind)}</span>`;
-  const partNames = (keys) => keys.map((k) => t.parts[k]).join(sep);
-  const parts = Object.entries(current.components).map(([key, version]) => {
-    const updated = current.updated.includes(key);
-    return `<div class="rh-part${updated ? ' rh-new' : ''}"><b>${t.parts[key]} ${escape(version)}</b><span>${updated ? `${t.updatedHere}${key === 'desktop' ? ` · ${t.platforms}` : ''}` : escape(t.unchanged(current.components.desktop))}</span></div>`;
-  }).join('');
-  const upgradeRoute = current.from?.inApp === false
-    ? `<span>${t.manualInstall}</span><span>${link('/download/', t.download)}</span>`
-    : `<span>${t.installed}</span><span>${t.fresh} ${link('/download/', t.download)}</span>`;
-  const nodes = list.map((r, index) => `<li class="rh-node${index ? ' rh-old' : ''}"><a href="#v${escape(r.version)}">v${escape(r.version)}</a> ${badge(r)} <span class="rh-meta">${escape(r.date)} · ${escape(partNames(r.updated))}</span>${r.from ? `<p class="rh-edge">${r.from.inApp ? t.edge(r) : t.manualEdge(escape(r.from.version))}</p>` : ''}</li>`).join('');
   const notesLanguage = en ? 'en' : 'zh';
-  const noteList = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
-  const notes = ({ version, notes }) => {
-    if (!notes.sections) return noteList((notes[notesLanguage] ?? []).map(escape));
-    const groups = notes.sections.map(({ title, items }, index) => ({
-      id: `v${escape(version)}-category-${index + 1}`,
-      title: escape(title[notesLanguage]),
-      items,
-    }));
-    const label = en ? 'Browse by feature' : '按功能浏览';
-    const links = groups.map(({ id, title }) => `<a href="#${id}">${title}</a>`).join('');
-    const categories = `<nav class="rh-categories" aria-label="${label}"><p>${label}</p><div>${links}</div></nav>`;
-    const sections = groups.map(({ id, title, items }) => {
-      const lines = items.map((item) => {
-        const body = escape(item[notesLanguage]);
-        if (!item.pullRequest) return body;
-        const { number, author } = item.pullRequest;
-        return `${body} <a href="${sourceRepository}/pull/${escape(String(number))}">#${escape(String(number))} · @${escape(author)}</a>`;
-      });
-      return `<section class="rh-note-section" id="${id}"><h3>${title}</h3>${noteList(lines)}</section>`;
-    });
-    return `<p class="rh-intro">${escape(notes.introduction[notesLanguage])}</p>${categories}${sections.join('')}`;
+  const badge = (r) => `<span class="rh-badge rh-${escape(r.kind === 'beta' ? 'feature' : r.kind)}">${escape(t.kinds[r.kind] ?? r.kind)}</span>`;
+  const partNames = (keys) => keys.map((k) => t.parts[k]).filter(Boolean).join(' · ');
+
+  const splitLead = (text) => {
+    const sep = en ? ': ' : '：';
+    const idx = text.indexOf(sep);
+    if (idx > 0 && idx < (en ? 38 : 22)) {
+      return `<strong>${escape(text.slice(0, idx))}</strong>${escape(sep)}${escape(text.slice(idx + sep.length))}`;
+    }
+    return escape(text);
   };
-  const scope = (r) => {
-    const rest = Object.keys(r.components).filter((k) => !r.updated.includes(k));
-    return r.kind === 'first' ? t.firstOf(partNames(r.updated)) : `${t.updates}${partNames(r.updated)}${rest.length ? (en ? '. ' : '。') + t.unchangedRest(partNames(rest)) : ''}`;
+
+  const extractTopics = (r) => {
+    if (r.notes.sections) return r.notes.sections.slice(0, 4).map((s) => s.title[notesLanguage]).filter(Boolean);
+    const sep = en ? ':' : '：';
+    const topics = [];
+    for (const line of r.notes[notesLanguage] ?? []) {
+      if ((!en && (line.startsWith('升级说明：') || line.startsWith('感谢：'))) ||
+          (en && (line.startsWith('Upgrading:') || line.startsWith('Thanks to')))) continue;
+      const idx = line.indexOf(sep);
+      if (idx > 0 && idx < (en ? 28 : 14)) {
+        const label = line.slice(0, idx).trim();
+        if (label && !topics.includes(label)) topics.push(label);
+      }
+      if (topics.length >= 4) break;
+    }
+    return topics;
   };
-  const versions = list.map((r, index) => {
-    const head = `<h2>v${escape(r.version)} ${badge(r)} <span class="rh-meta">${escape(r.date)}</span></h2>`;
-    const body = `<p class="rh-updated">${escape(scope(r))}</p>${notes(r)}`;
-    return index === 0
-      ? `<section class="rh-version" id="v${escape(r.version)}">${head}${body}</section>`
-      : `<details class="rh-version" id="v${escape(r.version)}"><summary>${head}</summary>${body}</details>`;
-  }).join('');
+
+  const renderNotes = (r) => {
+    if (r.notes.sections) {
+      const intro = r.notes.introduction?.[notesLanguage]
+        ? `<p class="rh-intro">${escape(r.notes.introduction[notesLanguage])}</p>` : '';
+      const sections = r.notes.sections.map((s) => {
+        const lines = s.items.map((item) => {
+          const body = splitLead(item[notesLanguage]);
+          if (!item.pullRequest) return body;
+          const { number, author } = item.pullRequest;
+          return `${body} <a href="${sourceRepository}/pull/${escape(String(number))}">#${escape(String(number))} · @${escape(author)}</a>`;
+        });
+        return `<div class="rh-group"><h3>${escape(s.title[notesLanguage])}</h3><ul class="rh-list">${lines.map((l) => `<li>${l}</li>`).join('')}</ul></div>`;
+      }).join('');
+      return `${intro}${sections}`;
+    }
+
+    const raw = r.notes[notesLanguage] ?? [];
+    let upgradeNote = null;
+    let thanksNote = null;
+    const mainItems = [];
+    for (const line of raw) {
+      if ((!en && line.startsWith('升级说明：')) || (en && line.startsWith('Upgrading:'))) upgradeNote = line;
+      else if ((!en && line.startsWith('感谢：')) || (en && line.startsWith('Thanks to'))) thanksNote = line;
+      else mainItems.push(line);
+    }
+
+    const parts = [];
+    if (upgradeNote) parts.push(`<div class="rh-callout">${splitLead(upgradeNote)}</div>`);
+    const split = mainItems.length >= 12;
+    const topItems = split ? mainItems.slice(0, 6) : mainItems;
+    const restItems = split ? mainItems.slice(6) : [];
+    parts.push(`<ul class="rh-list">${topItems.map((l) => `<li>${splitLead(l)}</li>`).join('')}</ul>`);
+    if (restItems.length) {
+      parts.push(`<details class="rh-more"><summary>${escape(t.moreItems(restItems.length))}</summary><ul class="rh-list">${restItems.map((l) => `<li>${splitLead(l)}</li>`).join('')}</ul></details>`);
+    }
+    if (thanksNote) parts.push(`<p class="rh-thanks">${splitLead(thanksNote)}</p>`);
+    return parts.join('');
+  };
+
+  const countItems = (r) => r.notes.sections
+    ? r.notes.sections.reduce((acc, s) => acc + s.items.length, 0)
+    : (r.notes[notesLanguage]?.length ?? 0);
+
+  const nodes = list.map((r, index) => {
+    const ver = escape(r.version);
+    const scopeText = escape(partNames(r.updated));
+    if (index === 0) {
+      return `<li class="rh-node is-latest" id="v${ver}">
+        <span class="rh-dot" aria-hidden="true"></span>
+        <div class="rh-head"><h2>v${ver}</h2>${badge(r)}<time datetime="${escape(r.date)}">${escape(r.date)}</time><span class="rh-scope">${scopeText}</span></div>
+        <div class="rh-body">${renderNotes(r)}</div>
+      </li>`;
+    }
+    const topics = extractTopics(r);
+    const fallbackLine = r.notes.sections
+      ? (r.notes.introduction?.[notesLanguage] ?? '')
+      : (r.notes[notesLanguage]?.[0] ?? '');
+    const excerpt = topics.length
+      ? topics.join(' · ')
+      : (fallbackLine.length > (en ? 92 : 52) ? `${fallbackLine.slice(0, en ? 92 : 52)}…` : fallbackLine);
+    return `<li class="rh-node" id="v${ver}">
+      <span class="rh-dot" aria-hidden="true"></span>
+      <details class="rh-fold">
+        <summary>
+          <div class="rh-head">
+            <h2>v${ver}</h2>${badge(r)}<time datetime="${escape(r.date)}">${escape(r.date)}</time>
+            <span class="rh-count"><span class="rh-count-open">${escape(t.itemCount(countItems(r)))}</span><span class="rh-count-close">${escape(t.collapse)}</span><span class="rh-chev" aria-hidden="true">▸</span></span>
+          </div>
+          <p class="rh-excerpt">${escape(excerpt)}</p>
+        </summary>
+        <div class="rh-body rh-body-old">
+          <p class="rh-meta-line">${escape(t.updatedScope(partNames(r.updated)))}</p>
+          ${renderNotes(r)}
+        </div>
+      </details>
+    </li>`;
+  }).join('\n');
+
+  const tocLinks = list.map((r, index) => {
+    const ver = escape(r.version);
+    return `<li><a href="#v${ver}"${index === 0 ? ' class="is-current"' : ''}><span>v${ver}</span><small>${escape(r.date.slice(5))}</small></a></li>`;
+  }).join('\n');
+
+  const upgradeHint = current.from?.inApp === false ? t.manualInstall : t.installed;
+  const downloadHref = `${en ? '/en' : '/cn'}/download/`;
+
   return {
     route: '/releases/', title: t.title, heading: t.heading, description: t.description,
-    body: `<section class="rh-current" aria-label="${escape(t.heading)}">
-      <div class="rh-top"><span class="rh-ver">v${escape(current.version)}</span>${badge(current)}<span class="rh-meta">${escape(current.date)} ${t.released}</span></div>
-      <div class="rh-parts">${parts}</div>
-      <div class="rh-get">${upgradeRoute}<a href="#v${escape(current.version)}">${t.notesLink}</a></div>
-    </section>
-    <section class="reading-section"><h2>${t.path}</h2><ol class="rh-path">${nodes}</ol></section>
-    ${versions}
-    <p class="rh-note">${t.footnote}</p>`,
+    body: `<div class="rh-actions">
+      <a class="button button-brand" href="${downloadHref}">${escape(t.downloadBtn(current.version))} <span aria-hidden="true">↗</span></a>
+      <span class="rh-upgrade-hint">${upgradeHint}</span>
+    </div>
+    <div class="rh-layout">
+      <ol class="rh-timeline">${nodes}</ol>
+      <aside class="rh-toc" aria-label="${escape(t.allVersions)}">
+        <p class="rh-toc-title">${escape(t.allVersions)}</p>
+        <ul>${tocLinks}</ul>
+        <p class="rh-toc-tip">${escape(t.tocTip)}</p>
+      </aside>
+    </div>
+    <p class="rh-note">${escape(t.footnote)}</p>`,
   };
 }

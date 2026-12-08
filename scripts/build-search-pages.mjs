@@ -265,7 +265,7 @@ function frame({ route, lang, title, description, heading, body, homepage, schem
 <body>
   <a class="skip-link" href="#main">${copy.skip}</a>
   ${chrome.header}
-  <main id="main" class="reading-main${route === '/guides/' ? ' guide-directory' : chapter ? ' guide-article' : ''}">
+  <main id="main" class="reading-main${route === '/guides/' ? ' guide-directory' : chapter ? ' guide-article' : route === '/releases/' ? ' releases-page' : ''}">
     <nav class="reading-breadcrumb" aria-label="${escape(copy.breadcrumb)}"><ol>
       ${trail.map(([name, url], index) => index === trail.length - 1
         ? `<li aria-current="page">${escape(name)}</li>`

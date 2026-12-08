@@ -20,3 +20,13 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
 document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
 document.addEventListener('pi-display-change',()=>setLabel(menuToggle,menuToggle.getAttribute('aria-expanded')==='true'?'关闭导航':'打开导航'));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Open a collapsed release timeline entry when linked by hash (e.g. /releases/#v0.1.3).
+function openReleaseFromHash() {
+  const id = location.hash.slice(1);
+  if (!/^v\d/.test(id)) return;
+  const fold = document.getElementById(id)?.querySelector('details.rh-fold');
+  if (fold) fold.open = true;
+}
+openReleaseFromHash();
+window.addEventListener('hashchange', openReleaseFromHash);
