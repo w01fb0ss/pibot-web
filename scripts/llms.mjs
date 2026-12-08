@@ -34,7 +34,8 @@ export async function writeLlmsFiles(output, articles, version) {
     '- Data: chats, settings, memory and the audit log stay on your computer; no telemetry. Content needed for a task goes only to the model provider you choose',
     '- Safety: every Bot tool call goes through permission checks; risky actions wait for your approval and are recorded',
     '- Coding agents: Claude Code, Codex, Cursor, OpenCode, Antigravity and other ACP agents already on the computer can join as Bots and work in groups with the others; they keep their own sign-in and billing, run in Pi Bot\'s sandbox and follow the same permission rules',
-    '- Phone: the Android app pairs with the desktop (end-to-end encrypted, direct or through a relay) to chat, follow tasks and answer approvals away from the computer. iOS shares the open-source code; no download yet while the Apple developer account is under review, and it can be built with Xcode',
+    '- Messaging apps: optionally connect Telegram, Feishu/Lark, WeCom, DingTalk, Slack and Discord directly from your computer (no Pi Bot server in between) to chat with Bots, switch with /, send images or files, and tap owner-only approvals',
+    '- Phone: the Android app pairs with the desktop (end-to-end encrypted, direct or through a relay) to chat, follow tasks and handle every approval (including computer use, sign-ins, drafts and routines) away from the computer. iOS shares the open-source code and 0.2.0 has been submitted for Apple review (TestFlight opens once approved, or build with Xcode)',
     '- Other products and projects are also called Pi Bot or PiBot; this file describes the desktop app at pibot.space',
   ].filter(Boolean);
   const index = [

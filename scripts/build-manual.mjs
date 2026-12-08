@@ -22,6 +22,7 @@ const chapters = [
   ['14-faq', 'faq', 'Pi Bot 常见问题', 'Pi Bot frequently asked questions'],
   ['15-self-hosting-relay', 'self-hosting-relay', '进阶：自建中继', 'Advanced: self-host the relay'],
   ['16-editor-acp', 'editor-acp', '进阶：在编辑器中使用 Pi Bot（ACP）', 'Advanced: use Pi Bot in an editor with ACP'],
+  ['17-messaging-apps', 'messaging-apps', '通讯软件：Telegram、飞书、企微、钉钉、Slack、Discord', 'Messaging apps: Telegram, Feishu, WeCom, DingTalk, Slack, Discord'],
 ];
 
 const slugs = new Map(chapters.map(([id, slug]) => [id + '.md', slug]));
@@ -47,6 +48,8 @@ const freshShots = new Set([
   'welcome-intro', 'welcome-model-openrouter', 'welcome-model-chatgpt', 'welcome-model-ollama',
   'welcome-model-apikey', 'routines-empty', 'connections-empty', 'activity-log-empty',
   'background-approval', 'background-command', 'bot-browser',
+  'messaging-apps', 'messaging-profile', 'routine-permissions', 'memory-approval',
+  'memory-graph', 'codex-approval', 'approval-outside-sandbox', 'group-plan-output',
 ]);
 
 function headingId(value) {

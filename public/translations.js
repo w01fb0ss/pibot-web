@@ -1,6 +1,12 @@
 // Source copy is Chinese. Keeping text-node translations preserves links, icons and markup.
 // A trailing space keeps English sentences apart where a <br class="desktop-br"> is hidden on phones.
 export const english = {
+"Pi Bot 0.2.0：放手让 Bot 干，大事你说了算":"Pi Bot 0.2.0: Let your Bots run, the big calls stay yours",
+"真实 App 录屏，中英双语字幕：在 Telegram、飞书等六个通讯软件里直接找 Bot；操作电脑、例行任务、命令与隔离外运行都能在手机上审批；灵动岛随时暂停，例行任务权限白话列清，群里统筹推进并把成品发回群里，本机记忆关系图与 Pi 一句话建 Bot。":"A real app recording with Chinese and English captions: reach Bots from Telegram, Slack, Feishu and more; approve computer use, routines, commands and outside-sandbox runs from your phone; pause from the Live Island; plain-word routine permissions; group coordinators deliver files; local memory graph and one-sentence Bot creation with Pi.",
+"真实 App 录屏，各一分钟左右：最新的 0.2.0，以及多编程助手进群的 0.1.3。":"Real screen recordings, about a minute each: the latest 0.2.0, and 0.1.3 with coding agents in one group.",
+"0.2.0 · 放手让 Bot 干，大事你说了算":"0.2.0 · Let your Bots run, the big calls stay yours",
+"Pi Bot 0.2.0 介绍视频":"Pi Bot 0.2.0 (video)",
+"在 Telegram、飞书等通讯软件里找 Bot":"Reach Bots from Telegram, Slack, Feishu and more",
 "Pi Bot 0.1.3：把 Claude Code、Codex 拉进同一个群，手机上点批准":"Pi Bot 0.1.3: Claude Code and Codex in one group chat, approvals on your phone",
 "真实 App 录屏，中英双语字幕：统筹拆计划，Claude Code 写代码、Codex 审查，高危操作在手机上批准；Pi 派活、Bot 用你的浏览器、记忆、生图和生视频。":"A real app recording with Chinese and English captions: the coordinator splits the plan, Claude Code writes the code and Codex reviews it, and risky steps are approved on the phone; also Pi handing out work, Bots in your own browser, memory, and image and video generation.",
 "60 秒看 Pi Bot 怎么干活":"See Pi Bot at work in 60 seconds",

@@ -37,7 +37,7 @@ const downloads = [
 const guideGroups = [
   { id: 'setup', tone: 'violet', slugs: ['getting-started', 'models-and-keys', 'bots-and-roles', 'chatting'] },
   { id: 'workflows', tone: 'teal', slugs: ['group-context', 'review-code-changes', 'approvals-and-permissions', 'routines'] },
-  { id: 'devices', tone: 'pink', slugs: ['connections', 'phone-and-runner', 'runners', 'editor-acp'] },
+  { id: 'devices', tone: 'pink', slugs: ['connections', 'messaging-apps', 'phone-and-runner', 'runners', 'editor-acp'] },
   { id: 'support', tone: 'orange', slugs: ['faq', 'updates-and-data', 'privacy-and-security', 'self-hosting-relay'] },
 ];
 
