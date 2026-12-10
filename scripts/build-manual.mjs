@@ -16,7 +16,7 @@ const chapters = [
   ['08-connections', 'connections', '连接应用、MCP、技能和知识库', 'Connect apps, MCP tools, skills, and knowledge bases'],
   ['09-models-and-keys', 'models-and-keys', '配置 Ollama、本地模型和 API Key', 'Configure Ollama, local models, and API keys'],
   ['10-runners', 'runners', '在另一台电脑或服务器上使用执行端', 'Use a Runner on another computer or server'],
-  ['11-phone-app', 'phone-and-runner', 'Android 配对、远程审批和离线用法', 'Android pairing, remote approvals, and offline use'],
+  ['11-phone-app', 'phone-and-runner', 'Android 与 iPhone 配对、远程审批和离线用法', 'Android and iPhone pairing, remote approvals, and offline use'],
   ['12-updates-and-data', 'updates-and-data', '更新、数据存储和问题反馈', 'Updates, data storage, and issue reports'],
   ['13-privacy-and-security', 'privacy-and-security', '数据留在哪里：隐私与安全', 'Where your data goes: privacy and security'],
   ['14-faq', 'faq', 'Pi Bot 常见问题', 'Pi Bot frequently asked questions'],

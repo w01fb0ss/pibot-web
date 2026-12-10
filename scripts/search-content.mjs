@@ -30,12 +30,19 @@ const zh = {
   downloadPage: {
     title: version => `Pi Bot 下载｜Windows、macOS、Linux 桌面版 v${version}`,
     heading: '下载 Pi Bot',
-    intro: version => `下载 Pi Bot 桌面版 v${version}，支持 macOS（Apple 芯片与 Intel）、Windows 和 Linux。应用内更新失败时，可以下载完整安装包。本站也提供 Android 版、执行端与浏览器扩展。`,
+    intro: version => `下载 Pi Bot 桌面版 v${version}，支持 macOS（Apple 芯片与 Intel）、Windows 和 Linux。应用内更新失败时，可以下载完整安装包。本站也提供 Android 版、执行端与浏览器扩展，iOS 版正通过 TestFlight 公开测试。`,
     installation: '安装与首次打开',
     mac: '如果 macOS 首次打开时提示无法验证 Pi Bot，请先确认安装包来自本站。若决定继续，尝试打开后可在「系统设置 → 隐私与安全性」中对 Pi Bot 点「仍要打开」。',
     apple: 'Apple 官方说明',
-    other: 'Windows 运行 EXE 安装包。Linux 下载 AppImage 后赋予运行权限再打开。Android 安装 APK 后，在桌面端打开「设置 → 远程访问」添加手机，再扫码配对。浏览器扩展安装后会自动与本机 Pi Bot 桌面版建立桥接。',
+    other: 'Windows 运行 EXE 安装包。Linux 下载 AppImage 后赋予运行权限再打开。Android 安装 APK 后，在桌面端打开「设置 → 远程访问」添加手机，再扫码配对；iPhone 通过 TestFlight 安装后按同样步骤配对。浏览器扩展安装后会自动与本机 Pi Bot 桌面版建立桥接。',
     versions: '这里列出当前公开发布的安装包。请按设备选择对应平台和芯片。',
+    iosBeta: {
+      heading: 'iOS 公开测试（TestFlight）',
+      intro: 'iPhone 版正在公开测试，可以配对电脑、和 Bot 聊天、用面容 ID 批准操作并接收任务通知。先在 iPhone 上安装 Apple 的 TestFlight，再打开下面的链接安装 Pi Bot。',
+      name: 'iPhone',
+      action: '加入 TestFlight 测试 ↗',
+      url: 'https://testflight.apple.com/join/uUHRmfsu',
+    },
     browserExtension: {
       heading: '浏览器扩展',
       intro: '安装 Pi Bot Browser 扩展后，Bot 可直接在你平时使用的浏览器里工作，复用已有登录状态，且仅操作专用的 Pi Bot 标签页分组。',
@@ -109,12 +116,19 @@ const en = {
   downloadPage: {
     title: version => `Download Pi Bot v${version} | macOS, Windows & Linux`,
     heading: 'Download Pi Bot',
-    intro: version => `Get Pi Bot desktop v${version} for macOS, Windows, and Linux. Download the full installer if the in-app update fails. Android, Runner, and browser extension downloads are also available.`,
+    intro: version => `Get Pi Bot desktop v${version} for macOS, Windows, and Linux. Download the full installer if the in-app update fails. Android, Runner, and browser extension downloads are also available, and the iOS app is in public beta on TestFlight.`,
     installation: 'Installation and first launch',
     mac: 'If macOS says it cannot verify Pi Bot when you first open it, check that you downloaded it from this site. If you choose to proceed, try opening it first, then find Pi Bot in System Settings → Privacy & Security and click Open Anyway.',
     apple: 'Apple Support instructions',
-    other: 'Run the EXE installer on Windows. On Linux, make the AppImage executable before launching it. On Android, install the APK and follow the desktop app’s remote pairing instructions to scan the QR code. The browser extension connects automatically to your local Pi Bot desktop app once installed.',
+    other: 'Run the EXE installer on Windows. On Linux, make the AppImage executable before launching it. On Android, install the APK and follow the desktop app’s remote pairing instructions to scan the QR code; on iPhone, install through TestFlight and pair the same way. The browser extension connects automatically to your local Pi Bot desktop app once installed.',
     versions: 'Choose the installer for your device and processor.',
+    iosBeta: {
+      heading: 'iOS public beta (TestFlight)',
+      intro: 'The iPhone app is in public beta. It pairs with your computer, chats with your Bots, approves actions with Face ID and gets task notifications. Install Apple’s TestFlight app on your iPhone first, then open the link below to install Pi Bot.',
+      name: 'iPhone',
+      action: 'Join the TestFlight beta ↗',
+      url: 'https://testflight.apple.com/join/uUHRmfsu',
+    },
     browserExtension: {
       heading: 'Browser extension',
       intro: 'Install Pi Bot Browser to let Bots work inside your regular browser with your signed-in sessions, scoped to a dedicated Pi Bot tab group.',

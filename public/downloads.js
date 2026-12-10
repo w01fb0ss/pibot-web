@@ -34,7 +34,9 @@ export function renderRelease() {
     // The pill opens this version's notes on the release history page.
     if (releaseConfig.version) pill.hash = 'v' + releaseConfig.version;
     pill.replaceChildren(Object.assign(document.createElement('span'), { className: 'status-dot' }), document.createTextNode(' ' + t('Pi Bot {version} 正式上线', {version: releaseConfig.version ? 'v' + releaseConfig.version : ''})), Object.assign(document.createElement('span'), { ariaHidden: 'true', textContent: '↗' }));
-    document.querySelector('.platform-note').lastChild.textContent = t('现已发布');
+    // The release state is the text after the first divider; the iOS beta note follows it.
+    const releaseState = document.querySelector('.platform-note i')?.nextSibling;
+    if (releaseState?.nodeType === Node.TEXT_NODE) releaseState.textContent = t('现已发布');
   }
   if (releaseDialog.open) renderReleaseDialog();
 }
@@ -49,7 +51,7 @@ function visitorSystem() {
   const ua = navigator.userAgent;
   const platform = navigator.userAgentData?.platform || '';
   if (/Android/i.test(ua)) return 'android';
-  if (/iPhone|iPad|iPod/.test(ua)) return '';
+  if (/iPhone|iPad|iPod/.test(ua)) return 'ios';
   if (/Win/i.test(platform) || /Windows/.test(ua)) return 'windows';
   if (/mac/i.test(platform) || /Macintosh|Mac OS X/.test(ua)) return 'mac';
   if (/Linux|X11|CrOS/i.test(platform + ua)) return 'linux';
@@ -102,6 +104,8 @@ picks.forEach(pick => {
   });
   pick.addEventListener('focusout', event => { if (!pick.contains(event.relatedTarget)) closeMenu(pick); });
   options.forEach(option => option.addEventListener('click', async event => {
+    // External options (the iOS TestFlight beta) are plain links: no release config, no click count.
+    if (option.hasAttribute('data-external')) { closeMenu(pick); return; }
     // Focus goes back to the button first, so closing the dialog lands there and not on a hidden item.
     closeMenu(pick, true);
     await configReady;

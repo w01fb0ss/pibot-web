@@ -361,9 +361,15 @@ function downloadSections(config, lang) {
   const extensionSection = ext?.items?.length
     ? `<section id="browser-extension" class="reading-section"><h2>${escape(ext.heading)}</h2><p>${escape(ext.intro)}</p><ul class="installer-list">${ext.items.map(item => `<li><strong>${escape(item.name)}</strong><a class="button" href="${escape(item.url)}" target="_blank" rel="noopener" aria-label="${escape(ext.heading + ' · ' + item.name)}">${escape(item.action)}</a></li>`).join('\n')}</ul></section>`
     : '';
+  const ios = page.iosBeta;
+  // The iOS beta lives on TestFlight, outside releases.json: an outbound link with no click count.
+  const iosSection = ios
+    ? `<section id="ios-beta" class="reading-section"><h2>${escape(ios.heading)}</h2><p>${escape(ios.intro)}</p><ul class="installer-list"><li><strong>${escape(ios.name)}</strong><a class="button" href="${escape(ios.url)}" target="_blank" rel="noopener" aria-label="${escape(ios.heading + ' · ' + ios.name)}">${escape(ios.action)}</a></li></ul></section>`
+    : '';
   return `<div class="reading-section">${current}<p>${escape(page.versions)}</p></div>
   <section id="download-statistics" class="download-statistics" data-download-stats="detailed" data-no-translate aria-label="${lang === 'en' ? 'Website download click statistics' : '官网下载点击统计'}" aria-busy="true">${downloadStatsMarkup(lang, true)}</section>
   ${groups.join('\n')}
+  ${iosSection}
   ${extensionSection}
   <section id="installation" class="reading-section"><h2>${page.installation}</h2>${mac}<p>${escape(page.other)}</p></section>`;
 }
