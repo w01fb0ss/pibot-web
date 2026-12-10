@@ -1,6 +1,6 @@
 export const downloadStatsCopy = {
   zh: {
-    title: '官网下载点击', total: '全部版本累计点击', desktop: '桌面版', mobile: 'Android', runner: '执行端', ios: 'iOS（TestFlight 测试者）',
+    title: '官网下载点击', total: '全部版本累计点击', desktop: '桌面版', mobile: 'Android', runner: '执行端', ios: 'iOS（TestFlight）',
     version: '全部版本', loading: '正在读取统计…', unavailable: '统计暂不可用，下载不受影响。',
     note: '按官网下载按钮操作计数，下载器重试不会重复计入。累计含旧版的请求计数，页面在前台时每 5 秒同步。',
     details: '查看平台明细', product: '产品', platform: '平台与架构', count: '点击次数',
@@ -8,7 +8,7 @@ export const downloadStatsCopy = {
     iosNote: 'iOS 为加入 TestFlight 公开测试的人数（来自 App Store Connect，每小时更新），不计入上面的点击总数。',
   },
   en: {
-    title: 'Website download clicks', total: 'All-version clicks', desktop: 'Desktop', mobile: 'Android', runner: 'Runner', ios: 'iOS (TestFlight testers)',
+    title: 'Website download clicks', total: 'All-version clicks', desktop: 'Desktop', mobile: 'Android', runner: 'Runner', ios: 'iOS (TestFlight)',
     version: 'All versions', loading: 'Loading statistics…', unavailable: 'Statistics unavailable. Downloads still work.',
     note: 'Counts website download-button clicks and excludes retries by download tools. The total includes historical request counts and refreshes every 5 seconds while this page is visible.',
     details: 'View platform breakdown', product: 'Product', platform: 'Platform and architecture', count: 'Clicks',
