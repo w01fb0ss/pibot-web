@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
-  "versionCode": 202,
-  "url": "https://pibot.space/downloads/0.2.0/PiBot-0.2.0-android.apk",
-  "sha256": "d54f1a05ff1cc68fbb7fcd958bb6b0b21f5ed22d9403410ffec19967a81284ef",
-  "size": 60606032
+  "version": "0.2.1",
+  "versionCode": 203,
+  "url": "https://pibot.space/downloads/0.2.1/PiBot-0.2.1-android.apk",
+  "sha256": "d4917cff775632f3e80ea4fb6e6fdcac7c9ee3b9d1f3cc2714c68e86d005dec8",
+  "size": 60685540
 }
