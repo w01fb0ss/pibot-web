@@ -342,6 +342,12 @@ function downloadSections(config, lang) {
   const copy = searchContent[lang];
   const page = copy.downloadPage;
   const availablePlatforms = config.platforms ?? {};
+  const ios = page.iosBeta;
+  // The iOS beta lives on TestFlight, outside releases.json: an outbound link with no click count,
+  // listed under the phone group next to Android so both phones are found in one place.
+  const iosRow = ios
+    ? `<li id="ios-beta"><strong>${escape(ios.name)}</strong><a class="button" href="${escape(ios.url)}" target="_blank" rel="noopener" aria-label="${escape(copy.groups[1] + ' · ' + ios.name)}">${escape(ios.action)}</a></li>`
+    : '';
   const groups = downloads.map((keys, index) => {
     const rows = keys.filter(key => availablePlatforms[key]?.url).map(key => {
       const item = availablePlatforms[key];
@@ -350,7 +356,9 @@ function downloadSections(config, lang) {
       const href = url.origin === origin ? url.pathname + url.search + url.hash : url.href;
       return `<li><strong>${platform}</strong><a class="button" href="${escape(href)}" data-download-link rel="nofollow" aria-label="${escape(copy.downloadButtons + ' · ' + copy.groups[index] + ' · ' + copy.platformNames[key])}">${copy.downloadButtons}</a></li>`;
     });
-    return rows.length ? `<section class="reading-section"><h2>${copy.groups[index]}</h2><ul class="installer-list">${rows.join('\n')}</ul></section>` : '';
+    if (index === 1 && iosRow) rows.push(iosRow);
+    const note = index === 1 && iosRow && ios.note ? `<p>${escape(ios.note)}</p>` : '';
+    return rows.length ? `<section class="reading-section"><h2>${copy.groups[index]}</h2>${note}<ul class="installer-list">${rows.join('\n')}</ul></section>` : '';
   }).filter(Boolean);
   if (!groups.length) return `<p id="installation" class="reading-section">${copy.unavailable}</p>`;
   const releasesLabel = lang === 'en' ? 'Update path and what changed in each version' : '更新路径与每个版本的更新内容';
@@ -361,15 +369,9 @@ function downloadSections(config, lang) {
   const extensionSection = ext?.items?.length
     ? `<section id="browser-extension" class="reading-section"><h2>${escape(ext.heading)}</h2><p>${escape(ext.intro)}</p><ul class="installer-list">${ext.items.map(item => `<li><strong>${escape(item.name)}</strong><a class="button" href="${escape(item.url)}" target="_blank" rel="noopener" aria-label="${escape(ext.heading + ' · ' + item.name)}">${escape(item.action)}</a></li>`).join('\n')}</ul></section>`
     : '';
-  const ios = page.iosBeta;
-  // The iOS beta lives on TestFlight, outside releases.json: an outbound link with no click count.
-  const iosSection = ios
-    ? `<section id="ios-beta" class="reading-section"><h2>${escape(ios.heading)}</h2><p>${escape(ios.intro)}</p><ul class="installer-list"><li><strong>${escape(ios.name)}</strong><a class="button" href="${escape(ios.url)}" target="_blank" rel="noopener" aria-label="${escape(ios.heading + ' · ' + ios.name)}">${escape(ios.action)}</a></li></ul></section>`
-    : '';
   return `<div class="reading-section">${current}<p>${escape(page.versions)}</p></div>
   <section id="download-statistics" class="download-statistics" data-download-stats="detailed" data-no-translate aria-label="${lang === 'en' ? 'Website download click statistics' : '官网下载点击统计'}" aria-busy="true">${downloadStatsMarkup(lang, true)}</section>
   ${groups.join('\n')}
-  ${iosSection}
   ${extensionSection}
   <section id="installation" class="reading-section"><h2>${page.installation}</h2>${mac}<p>${escape(page.other)}</p></section>`;
 }

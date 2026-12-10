@@ -20,7 +20,7 @@ const zh = {
   },
   available: '当前版本',
   unavailable: '安装包暂未开放下载。',
-  groups: ['桌面版', 'Android 手机版', '执行端'],
+  groups: ['桌面版', '手机版', '执行端'],
   downloadButtons: '下载安装包',
   platformNames: {
     'mac-arm64': 'macOS · Apple 芯片', 'mac-x64': 'macOS · Intel 芯片',
@@ -39,7 +39,8 @@ const zh = {
     iosBeta: {
       heading: 'iOS 公开测试（TestFlight）',
       intro: 'iPhone 版正在公开测试，可以配对电脑、和 Bot 聊天、用面容 ID 批准操作并接收任务通知。先在 iPhone 上安装 Apple 的 TestFlight，再打开下面的链接安装 Pi Bot。',
-      name: 'iPhone',
+      name: 'iPhone · TestFlight 公开测试',
+      note: 'iPhone 版通过 TestFlight 公开测试：先在 iPhone 上安装 Apple 的 TestFlight，再点「加入 TestFlight 测试」安装 Pi Bot。',
       action: '加入 TestFlight 测试 ↗',
       url: 'https://testflight.apple.com/join/uUHRmfsu',
     },
@@ -106,7 +107,7 @@ const en = {
   },
   available: 'Current release',
   unavailable: 'Installers are not available yet.',
-  groups: ['Desktop app', 'Android app', 'Runner'],
+  groups: ['Desktop app', 'Phone app', 'Runner'],
   downloadButtons: 'Download installer',
   platformNames: {
     'mac-arm64': 'macOS · Apple silicon', 'mac-x64': 'macOS · Intel',
@@ -125,7 +126,8 @@ const en = {
     iosBeta: {
       heading: 'iOS public beta (TestFlight)',
       intro: 'The iPhone app is in public beta. It pairs with your computer, chats with your Bots, approves actions with Face ID and gets task notifications. Install Apple’s TestFlight app on your iPhone first, then open the link below to install Pi Bot.',
-      name: 'iPhone',
+      name: 'iPhone · TestFlight public beta',
+      note: 'The iPhone app is in public beta: install Apple’s TestFlight app on your iPhone first, then tap Join the TestFlight beta to install Pi Bot.',
       action: 'Join the TestFlight beta ↗',
       url: 'https://testflight.apple.com/join/uUHRmfsu',
     },
