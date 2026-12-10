@@ -41,10 +41,10 @@ Choose **Window → Reload Window**, or press Command+Shift+R on macOS or Ctrl+S
 Choose an installer from the [download page](https://pibot.space/en/download/). On a Mac, use Apple menu → About This Mac to check whether it uses Apple silicon or Intel. Choose EXE for Windows, DEB for Debian or Ubuntu (AppImage for other Linux distributions), and APK for Android; on iPhone, install the public beta through TestFlight. Install a runner on a computer that will only execute delegated work.
 
 **macOS asks about the keychain or cannot verify an older build. What should I do?**
-Starting with 0.2.0, macOS releases are signed and notarized with an Apple Developer ID. When upgrading from an earlier build, choose **Always Allow** if macOS asks for Keychain access, and re-enable Accessibility and Screen Recording in Settings › Computer use. For older unnotarized builds that say macOS cannot verify the app, try opening it once and click **Open Anyway** under System Settings → Privacy & Security. See [1 · Install](01-getting-started.md#macos).
+Starting with 0.2.1, the macOS DMG is signed with an Apple Developer ID and notarized. An installed 0.2.0 still updates in the app as usual (your data stays). The first time it runs as the notarized build (after installing the DMG over an older version, or after the later in-app update that switches over), choose **Always Allow** if macOS asks for Keychain access, and re-enable Accessibility and Screen Recording in Settings › Computer use; if Pi Bot already shows as on in System Settings but Pi Bot still says off, remove it from that list with − and add it back with +. For older unnotarized builds that say macOS cannot verify the app, try opening it once and click **Open Anyway** under System Settings → Privacy & Security. See [1 · Install](01-getting-started.md#macos).
 
 **What do I need to set up on first launch?**
-A working model. The welcome flow offers a recommended route (OpenRouter in English, DeepSeek in Chinese), a ChatGPT plan, local Ollama and your own API key. See [1 · Getting started](01-getting-started.md#first-launch-the-welcome-flow) and [Troubleshoot a model connection](09-models-and-keys.md#troubleshoot-a-model-connection).
+A working model. The welcome flow offers OpenRouter (recommended), a ChatGPT plan, local Ollama and your own API key. See [1 · Getting started](01-getting-started.md#first-launch-the-welcome-flow) and [Troubleshoot a model connection](09-models-and-keys.md#troubleshoot-a-model-connection).
 
 ## Models and keys
 
@@ -128,7 +128,7 @@ That Bot doesn't have offline replies on, or its model can't run on the phone (s
 ## Other
 
 **How do I change the language or use dark mode?**
-Switch them right in your avatar menu, or in Settings › General › Language & appearance. The language setting changes menus and buttons only; Bots reply in the language you write to them in.
+Switch them right in your avatar menu, or in Settings › General › Language & appearance. The language setting changes menus and buttons only; Bots reply in the language you write to them in. For a language other than 中文 or English, import a language pack, or ask Pi to make one (see [Language packs](08-connections.md#language-packs)).
 
 **Is Pi Bot still running after I close the window?**
 Yes. It keeps running in the tray / menu bar and routines keep running. To quit completely, use **Quit completely** in the tray menu.
