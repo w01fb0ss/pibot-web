@@ -276,7 +276,7 @@ figcaption{margin-top:14px;font-size:12.5px;color:var(--text2);text-align:center
   .download-statistics{padding:20px;border-radius:20px}
   .download-stats-grid,.download-stats-grid.has-ios{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   .download-stats-grid>div+div{padding-inline-start:12px}
-  .download-stats-grid>div:nth-child(3),.download-stats-grid>div:nth-child(5){padding-inline-start:0;border-inline-start:0}
+  .download-stats-grid>div:nth-child(3),.download-stats-grid.has-ios>div:nth-child(5){padding-inline-start:0;border-inline-start:0}
   .download-stats-grid dd{font-size:28px}
   .download-stats-heading{align-items:start}
 }

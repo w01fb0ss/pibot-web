@@ -23,8 +23,9 @@ export function downloadStatsMarkup(language, detailed = false) {
   return `<header class="download-stats-heading"><h2>${copy.title}</h2><span class="download-stats-version" data-stats-version>${copy.version}</span></header>
     <dl class="download-stats-grid">
       <div class="download-stats-total"><dt>${copy.total}</dt><dd data-stats-count="total">—</dd></div>
-      ${['desktop', 'mobile', 'runner'].map(product => `<div><dt>${copy[product]}</dt><dd data-stats-count="${product}">—</dd></div>`).join('')}
+      ${['desktop', 'mobile'].map(product => `<div><dt>${copy[product]}</dt><dd data-stats-count="${product}">—</dd></div>`).join('')}
       <div data-stats-ios hidden><dt>${copy.ios}</dt><dd data-stats-ios-count>—</dd></div>
+      <div><dt>${copy.runner}</dt><dd data-stats-count="runner">—</dd></div>
     </dl>
     <p class="download-stats-state" data-stats-state role="status">${copy.loading}</p>
     <p class="download-stats-note">${copy.note}</p>
