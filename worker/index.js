@@ -3,6 +3,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { downloadBucket, downloadSummary } from './download-stats.js';
 import { languageRedirect } from './language-routing.js';
+import { iosBetaStats } from './testflight-stats.js';
 
 const PREFIX = '/downloads/';
 const CLICK_PREFIX = '/download-click/';
@@ -407,6 +408,7 @@ export default {
     }
     if (url.pathname === '/_stats') return stats(request, env);
     if (url.pathname === '/api/download-stats') return cachedDownloadStats(request, env, ctx);
+    if (url.pathname === '/api/ios-beta-stats') return iosBetaStats(request, env, ctx);
     if (url.pathname.startsWith('/updates/')) {
       const response = await env.ASSETS.fetch(request);
       const key = request.method === 'GET' && (response.ok || response.status === 304) ? updateKey(url.pathname, request.headers.get('user-agent')) : undefined;
